@@ -41,7 +41,7 @@ APP=build/Tickerbird.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/i18n"
 cp "$BIN" "$APP/Contents/MacOS/Tickerbird"
-cp i18n/*.txt "$APP/Contents/Resources/i18n/"
+cp Resources/i18n/*.txt "$APP/Contents/Resources/i18n/"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

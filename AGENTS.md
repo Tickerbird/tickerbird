@@ -16,6 +16,6 @@ No `sudo` is needed, and Gatekeeper does not have to be disabled. If `/Applicati
 
 - Build only: `swift build -c release`. Build, install and restart: `./install.sh`. There is no test suite.
 - `App.swift` menu bar and window, `ContentView.swift` list and portfolio, `DetailView.swift` charts and key figures, `Store.swift` state and storage (UserDefaults), `Market.swift` and `Yahoo.swift` prices, `News.swift` headlines, `PortfolioImport.swift` CSV import, `Providers.swift` symbols and ECB rates.
-- Texts: the keys are the English strings in `i18n/en.txt`. Every other language file has the same lines in the same order, so always add or remove a line in **all** files. Use `t("…")` in the code.
+- Texts: the keys are the English strings in `Resources/i18n/en.txt`. Every other language file has the same lines in the same order, so always add or remove a line in **all** files. Use `t("…")` in the code.
 - Code comments are in German.
 - Never commit personal data such as portfolio exports or backups.

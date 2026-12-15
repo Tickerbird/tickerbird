@@ -263,7 +263,7 @@ final class StatusDrop: NSView {
     }
 }
 
-/// Menüleisten-Symbol: dieselbe Kurslinie wie im App-Icon (icon/icon.swift), auf 18 pt Breite verkleinert.
+/// Menüleisten-Symbol: dieselbe Kurslinie wie im App-Icon (Resources/icon.swift), auf 18 pt Breite verkleinert.
 enum ChartIcon {
     static let image: NSImage = {
         let img = NSImage(size: NSSize(width: 20, height: 15), flipped: false) { _ in

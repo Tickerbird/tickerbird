@@ -1,22 +1,38 @@
-<p align="center"><img src="icon/icon.png" width="112" alt=""></p>
-<h1 align="center">Tickerbird</h1>
-<p align="center">Stocks, ETFs, crypto and your portfolio in the Mac menu bar.<br>Free, open source, no account, no tracking.</p>
+<p align="center"><img src="docs/banner.png" alt="Tickerbird: stocks, ETFs, crypto and your portfolio in the Mac menu bar. Free, open source, no account."></p>
 
-<p align="center"><img src="docs/overview.png" width="841" alt="Tickerbird window: favorites with prices and mini charts, next to it the details of Apple with chart and position"></p>
+<p align="center">
+  <b><a href="#install">Install with one line</a></b> &nbsp;·&nbsp;
+  <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="#your-data">Your data</a> &nbsp;·&nbsp;
+  <a href="#problems">Help</a>
+</p>
 
-<table align="center">
+Tickerbird sits in your Mac's menu bar and shows your markets with one click, without a browser tab, a subscription or a sign-up.
+
+<table>
   <tr>
-    <th>Portfolio</th>
-    <th>Light mode</th>
-    <th>Settings</th>
+    <td colspan="3"><img src="docs/news.png" width="841" alt="News about the stocks in your portfolio, next to the portfolio with total value and positions"><br><b>News and portfolio side by side.</b> Headlines only about the things you own or follow.</td>
   </tr>
   <tr>
-    <td><img src="docs/portfolio.png" height="380" alt="Portfolio with total value, daily change and positions"></td>
-    <td><img src="docs/light.png" height="380" alt="Favorites in light mode"></td>
-    <td><img src="docs/settings.png" height="380" alt="Settings for language, currency, refresh rate and menu bar"></td>
+    <td width="33%" valign="top"><img src="docs/portfolio.png" alt="Portfolio with total value, daily change and positions"><br><b>Portfolio.</b> Value, today's change and every position.</td>
+    <td width="33%" valign="top"><img src="docs/details.png" alt="Price alerts, performance, key statistics and news of one stock"><br><b>Details.</b> Alerts, performance, key figures and news.</td>
+    <td width="33%" valign="top"><img src="docs/light.png" alt="Favorites with prices and mini charts in light mode"><br><b>Favorites.</b> Mini charts, in light or dark.</td>
   </tr>
 </table>
-<p align="center"><sub>The portfolio shown is made up.</sub></p>
+<p align="center"><sub>Portfolio and headlines in the pictures are made up.</sub></p>
+
+## Features
+
+| | |
+|---|---|
+| 📈 **Prices** | Stocks, ETFs, funds, indices, currencies, crypto and commodities from around the world. Refreshes every 15 seconds to 5 minutes. |
+| 🖥️ **Menu bar** | Show the values you choose right in the menu bar, or just the icon. **⌥⌘S** opens Tickerbird from anywhere. |
+| 💼 **Portfolios** | As many as you like, with profit and loss, average buy price and share of the total. Hide the amounts with one click. |
+| 📥 **Import** | Drag a CSV export from your broker onto the icon. Buys and sells are added up for you. |
+| 📰 **News** | Headlines for your portfolio, your favorites or the whole market. Search, sort and choose your sources by country. |
+| 🔔 **Price alerts** | A macOS notification when a price goes above or below your limit, or moves by a set percentage. |
+| 📊 **Charts and figures** | From one day to the full history, performance from one month to five years, day range, 52-week high and low. |
+| 🌍 **For everyone** | 16 languages, your own display currency, light and dark mode, a large view and backup to a file. |
 
 ## Install
 
@@ -53,17 +69,7 @@ Paste this into your coding assistant:
 
 1. Click the chart line in the menu bar at the top right, or press **⌥⌘S**.
 2. Search for a stock, ETF, coin or ISIN and add it to your favorites.
-3. To import a portfolio, drag a CSV export from your broker onto the menu bar icon. No export? Fill in [this template](examples/portfolio-template.csv).
-
-## Features
-
-- Live list with mini charts, optional prices right in the menu bar
-- Several portfolios with profit and loss, CSV import and average buy price
-- Charts, key figures, performance and dividends
-- Price alerts as macOS notifications
-- News for your own values, sources selectable by country
-- Indices, currencies, crypto and commodities
-- 16 languages, light and dark mode
+3. To import a portfolio, drag a CSV export from your broker onto the menu bar icon. No export? Fill in [this template](docs/portfolio-template.csv).
 
 ## Your data
 
@@ -80,7 +86,7 @@ Paste this into your coding assistant:
 | **Stop opening at login** | Settings → General (it is on by default) |
 | **Remove** | Quit Tickerbird and move it to the Trash. To delete your data too: `defaults delete app.tickerbird.open` |
 
-## Problems?
+## Problems
 
 | Message | Solution |
 |---|---|

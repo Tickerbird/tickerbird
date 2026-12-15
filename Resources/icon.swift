@@ -1,5 +1,5 @@
-// Erzeugt das App-Icon (1024 px PNG). Aufruf: swift icon/icon.swift <ausgabe.png>
-// Idee: eine steigende Kurslinie mit Punkt am aktuellen Kurs. Der alte Vogel liegt in docs/archive/icon-vogel/.
+// Erzeugt das App-Icon (1024 px PNG). Aufruf: swift Resources/icon.swift <ausgabe.png>
+// Idee: eine steigende Kurslinie mit Punkt am aktuellen Kurs.
 import AppKit
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "icon.png"
