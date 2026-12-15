@@ -2,6 +2,7 @@
 
 <p align="center">
   <b><a href="#install">Install with one line</a></b> &nbsp;·&nbsp;
+  <b><a href="https://tickerbird.github.io/">Try the demo</a></b> &nbsp;·&nbsp;
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#your-data">Your data</a> &nbsp;·&nbsp;
   <a href="#problems">Help</a>
