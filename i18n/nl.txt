@@ -1,0 +1,236 @@
+Favorieten
+Portefeuille
+Indices
+Valuta
+Crypto
+Grondstoffen
+Alle
+Zoek aandeel, ETF, symbool of ISIN
+Zoek een fonds voor je portefeuille
+Zoek een index of fonds voor de balk
+Geen resultaten
+Aan favorieten toevoegen
+Uit favorieten verwijderen
+Positie toevoegen
+Positie bewerken
+Aan portefeuille toevoegen
+Aan balk toevoegen
+Uit balk verwijderen
+Index of fonds aan de balk toevoegen
+Nog geen posities.\nVoeg er een toe met +.
+Zoek hierboven en tik op ♡ om favorieten toe te voegen.
+Details
+Vastzetten
+Losmaken
+Open in Aandelen
+Verwijderen
+Portefeuillewaarde
+Vandaag
+st.
+Toon navigatiekolom
+Verberg navigatiekolom
+Open
+Kies broker
+Standaardbroker
+Wordt automatisch bijgewerkt
+Instellingen
+Standaardindices herstellen
+Standaard herstellen
+Sluit
+Aandeel
+Fonds
+Valuta
+Grondstof
+vandaag
+1 week
+1 maand
+1 jaar
+sinds begin
+6 maanden
+Dit jaar
+3 jaar
+5 jaar
+10 jaar
+Geen koersgegevens
+Aantal
+Bedrag
+Huidige waarde
+Geïnvesteerd (optioneel, voor winst/verlies)
+Het aantal wordt berekend uit de huidige koers
+Gem. aankoopkoers
+optioneel
+Positie verwijderen
+Annuleer
+Bewaar
+Mijn positie
+Bewerk
+Voeg toe
+Marktwaarde
+Aankoopwaarde
+Aandeel in portefeuille
+Winst / verlies
+Je bezit dit nog niet. Gebruik ‘Voeg toe’ om aantal of bedrag in te voeren.
+Rendement
+Kerncijfers
+Over
+Vorige slot
+Dagelijks hoog
+Dagelijks laag
+52-wk hoog
+52-wk laag
+Volume
+Gem. volume
+Marktkapitalisatie
+K/W
+Verwachte K/W
+WPA
+K/B
+Dividendrendement
+Bèta
+TER
+Fondsvermogen
+Uitgever
+Categorie
+Algemeen
+Weergave
+Systeem
+Licht
+Donker
+Taal
+Weergavevaluta
+Koersen
+Ververs elke
+Toon in menubalk
+Alleen symbool
+Koersen, posities en totalen worden in de weergavevaluta getoond. Grafieken gebruiken de handelsvaluta.
+Balk
+Kies wat er onderaan in de balk staat. Sleep tegels daar om ze te ordenen.
+Broker
+Opent de app van de broker als die is geïnstalleerd, anders de officiële inlogpagina in je browser. De browser houdt je ingelogd – Tickerbird bewaart nooit inloggegevens.
+Stop Tickerbird
+Nabeurs
+Voorbeurs
+Beurs open
+Beurs gesloten
+Alle portefeuilles
+Portefeuilles
+Portefeuille verwijderen
+Nieuwe portefeuille, bijv. Trade Republic
+Reservekopie
+Exporteer…
+Importeer…
+Geëxporteerd.
+Exporteren mislukt.
+Geïmporteerd.
+Dit bestand is geen Tickerbird-reservekopie.
+Bewaart favorieten, portefeuilles, balk en meldingen in een bestand.
+Dividend per jaar
+Ex-dividenddatum
+Gereed
+Uit je favorieten
+Populair
+Of typ hierboven om naar iets anders te zoeken.
+Typ hierboven een naam, symbool of ISIN.
+Toetscombinatie ⌥⌘S
+⌥⌘S opent Tickerbird overal. Binnenin: ⌘F zoeken, Esc sluit het zijpaneel.
+Automatisch openen bij opstarten van de Mac
+Minder
+Meer
+Koers boven
+Koers onder
+Dagbeweging ±%
+Koers is gestegen boven
+Koers is gedaald onder
+Beweging vandaag
+geactiveerd
+Je krijgt eenmalig een melding zodra de melding afgaat.
+Geen beleggingsadvies. Alle informatie zonder garantie.
+Stop
+Tickerbird stoppen?
+Terug met ⌘+Spatie → Tickerbird (of Launchpad, Finder → Apps).
+Versie
+geselecteerd
+Opening
+Dit bestand kan niet worden gelezen.
+Geïmporteerde posities:
+Portefeuille importeren
+Kies links een fonds.
+Vergroten
+Verkleinen
+Nieuwe portefeuille…
+Alle posities in deze portefeuille worden verwijderd.
+Exporteer je posities of transacties bij je broker als CSV en sleep het bestand naar het Tickerbird-symbool. Posities en gemiddelde aankoopkoers worden uit alle aan- en verkopen berekend.
+Voorbeeld
+Indices tonen
+Indices verbergen
+Portefeuille hernoemen
+Sinds aankoop
+Klik om te wisselen
+Voorbeeld Trade Republic: tik in de app op je profiel → Afschriften → Transactie-export, kies ‘Alle transacties’ en tik op Aanmaken.
+Voorkeursbeurs
+Bepaalt de notering bij import via ISIN en de volgorde van zoekresultaten.
+Welkom bij Tickerbird
+Overslaan
+Tickerbird staat in je menubalk. Klik rechtsboven op het grafiek-symbool om het te openen.
+⌥⌘S opent Tickerbird overal vandaan.
+Op een MacBook met notch kunnen menubalksymbolen erachter verdwijnen als de balk vol is. ⌥⌘S werkt altijd.
+Aan de slag
+Stoppen, niet meer tonen
+Verbergen in portefeuille
+Tonen in portefeuille
+Niet beschikbaar bij deze gegevensbron.
+per
+Geen koers
+Je gegevensbron heeft geen koers voor deze notering.
+Geen gegevens beschikbaar.
+geschat
+Door jou ingevoerde koers, geen live koers.
+Koers invoeren
+Koers wijzigen
+Koers
+Volgt
+Geen (vaste koers)
+Zilver
+Geen live koers voor deze notering. Voer de huidige koers in, bijv. uit je broker-app.
+De koers beweegt dan mee met de gekozen referentie tot je hem wijzigt.
+Andere waarde…
+Geen koers voor deze referentie. Kies een andere.
+Zonder koers toegevoegd – vul de koers zelf in:
+De gratis koersbron is even bezet. Probeer het over een minuut opnieuw.
+Nieuws
+Markt
+Kwartaalcijfers
+Dividenden
+Analisten
+Overnames
+Overig
+Vernieuwen
+Nieuws kon niet worden geladen.
+Geen nieuws gevonden.
+Koppen van Google News. Klik opent de oorspronkelijke bron.
+Venstergrootte
+Herstellen
+Sleep de hoek linksonder om de grootte te wijzigen. Tickerbird onthoudt die.
+Portefeuillewaarde tonen
+Portefeuillewaarde verbergen
+Nieuwste eerst
+Meest relevant
+Per aandeel
+Per bron
+Nieuws zoeken
+Sorteren
+Nieuwsbronnen
+Koppen over je waarden in het zijpaneel en in de details komen uit deze bronnen (via Google News).
+Meer landen
+Minder landen
+Geen bron gekozen: koppen uit alle bronnen.
+Wisselkeuze tonen
+Kies naast de portefeuillewaarde tussen Vandaag % / Vandaag en Sinds aankoop.
+Zelfde als het oog naast het totaal.
+Koersmelding
+Uit. Tik op de bel voor een melding bij jouw prijs.
+Meld het als %@ op een dag ±%@ beweegt of %@ passeert.
+Meld het als %@ op een dag ±%@ beweegt.
+Meld het als %@ %@ passeert.
+Exacte koersmelding
+Gegevens: Yahoo Finance, deels vertraagd

@@ -1,0 +1,236 @@
+Favorites
+Portfolio
+Indices
+Currencies
+Crypto
+Commodities
+All
+Search stock, ETF, symbol or ISIN
+Search a value for your portfolio
+Search an index or value for the bar
+No results
+Add to favorites
+Remove from favorites
+Add a position
+Edit position
+Add to portfolio
+Add to bar
+Remove from bar
+Add an index or value to the bar
+No positions yet.\nUse + to add one.
+Search above and tap ♡ to add favorites.
+Details
+Pin
+Unpin
+Open in Stocks
+Remove
+Portfolio value
+Today
+sh.
+Show sidebar
+Hide sidebar
+Open
+Choose broker
+Default broker
+Updates automatically
+Settings
+Restore default indices
+Restore default
+Close
+Stock
+Fund
+Currency
+Commodity
+today
+1 week
+1 month
+1 year
+all time
+6 months
+YTD
+3 years
+5 years
+10 years
+No price data
+Shares
+Amount
+Current value
+Invested (optional, for gain/loss)
+Shares are calculated from the current price
+Avg. buy price
+optional
+Delete position
+Cancel
+Save
+My position
+Edit
+Add
+Market value
+Cost basis
+Portfolio share
+Gain / loss
+You don't hold this yet. Use “Add” to enter shares or an amount.
+Performance
+Key statistics
+About
+Prev. close
+Day high
+Day low
+52W high
+52W low
+Volume
+Avg. volume
+Market cap
+P/E
+Forward P/E
+EPS
+P/B
+Div. yield
+Beta
+TER
+Fund size
+Issuer
+Category
+General
+Appearance
+System
+Light
+Dark
+Language
+Display currency
+Prices
+Refresh every
+Show in menu bar
+Icon only
+Prices, positions and portfolio totals are shown in the display currency. Charts use the trading currency.
+Bar
+Choose what appears in the bar at the bottom. Drag tiles there to reorder.
+Broker
+Opens the broker's app if it is installed, otherwise its official login page in your browser. Your browser keeps you signed in – Tickerbird never stores login data.
+Quit Tickerbird
+After hours
+Pre-market
+Market open
+Market closed
+All portfolios
+Portfolios
+Delete portfolio
+New portfolio, e.g. Trade Republic
+Backup
+Export…
+Import…
+Exported.
+Export failed.
+Imported.
+This file is not a Tickerbird backup.
+Saves favorites, portfolios, bar and alerts as a file.
+Dividends p.a.
+Ex-dividend
+Done
+From your favorites
+Popular
+Or type above to search for anything else.
+Type a name, symbol or ISIN above.
+Keyboard shortcut ⌥⌘S
+⌥⌘S opens Tickerbird from anywhere. Inside: ⌘F search, Esc closes the side panel.
+Open automatically when Mac starts
+Less
+More
+Price above
+Price below
+Daily move ±%
+Price rose above
+Price fell below
+Moved today
+triggered
+You'll get a notification once when the alert triggers.
+No investment advice. All information without guarantee.
+Quit
+Quit Tickerbird?
+Back with ⌘+Space → Tickerbird (or Launchpad, Finder → Applications).
+Version
+selected
+Opening price
+Could not read this file.
+Imported positions:
+Import a portfolio
+Select a value on the left.
+Enlarge
+Shrink
+New portfolio…
+All positions in this portfolio will be removed.
+Export your holdings or transactions from your broker as a CSV file and drag it onto the Tickerbird icon. Holdings and average buy prices are calculated from all buys and sells.
+Example
+Show indices
+Hide indices
+Rename portfolio
+Since purchase
+Click to switch the value
+Example Trade Republic: in the app tap your profile → Account statements → Transaction export, choose “All transactions” and tap Create.
+Preferred exchange
+Used to pick the listing when importing by ISIN and to sort search results.
+Welcome to Tickerbird
+Skip
+Tickerbird lives in your menu bar. Click the chart icon at the top right to open it.
+⌥⌘S opens Tickerbird from anywhere.
+On a MacBook with a notch, menu bar icons can hide behind it when the bar is full. ⌥⌘S always works.
+Get started
+Quit, don't show again
+Hide from portfolio
+Show in portfolio
+Not available from this data source.
+as of
+No quote
+Your data source has no quote for this listing.
+No data available.
+estimated
+Price entered by you, no live quote.
+Enter price
+Edit price
+Price
+Follows
+None (fixed price)
+Silver
+No live quote for this listing. Enter the current price, e.g. from your broker.
+The price then moves with the chosen reference until you change it.
+Other value…
+No quote for this reference. Please choose another one.
+Added without price – enter it manually:
+The free price source is busy. Please try again in a minute.
+News
+Market
+Earnings
+Dividends
+Analysts
+Deals
+Other
+Refresh
+News couldn't be loaded.
+No news found.
+Headlines from Google News. Click opens the original source.
+Window size
+Reset
+Drag the corner at the bottom left to change the size. Tickerbird keeps it.
+Show portfolio value
+Hide portfolio value
+Newest first
+Most relevant
+By stock
+By source
+Search news
+Sort
+News sources
+Headlines for your values in the side panel and in the details come from these sources (via Google News).
+More countries
+Fewer countries
+No source selected: headlines from all sources.
+Show change selector
+Choose between Today % / Today and Since purchase next to the portfolio value.
+Same as the eye next to the total.
+Price alert
+Off. Tap the bell to get a notification at your price.
+Notify me when %@ moves ±%@ in a day or crosses %@.
+Notify me when %@ moves ±%@ in a day.
+Notify me when %@ crosses %@.
+Exact price alert
+Data: Yahoo Finance, partly delayed

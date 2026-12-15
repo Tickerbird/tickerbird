@@ -1,0 +1,236 @@
+Favoriler
+Portföy
+Endeksler
+Dövizler
+Kripto
+Emtialar
+Tümü
+Hisse, ETF, sembol veya ISIN ara
+Portföyün için bir varlık ara
+Çubuk için endeks veya varlık ara
+Sonuç yok
+Favorilere ekle
+Favorilerden çıkar
+Pozisyon ekle
+Pozisyonu düzenle
+Portföye ekle
+Çubuğa ekle
+Çubuktan çıkar
+Çubuğa endeks veya varlık ekle
+Henüz pozisyon yok.\n+ ile ekle.
+Yukarıda ara ve favorilere eklemek için ♡ simgesine dokun.
+Ayrıntılar
+Sabitle
+Sabitlemeyi kaldır
+Borsa’da aç
+Sil
+Portföy değeri
+Bugün
+adet
+Kenar çubuğunu göster
+Kenar çubuğunu gizle
+Aç
+Aracı kurum seç
+Varsayılan aracı kurum
+Otomatik güncellenir
+Ayarlar
+Varsayılan endeksleri geri yükle
+Varsayılanı geri yükle
+Kapat
+Hisse
+Fon
+Döviz
+Emtia
+bugün
+1 hafta
+1 ay
+1 yıl
+başlangıçtan beri
+6 ay
+Yılbaşından beri
+3 yıl
+5 yıl
+10 yıl
+Fiyat verisi yok
+Adet
+Tutar
+Güncel değer
+Yatırılan (isteğe bağlı, kâr/zarar için)
+Adet güncel fiyattan hesaplanır
+Ort. alış fiyatı
+isteğe bağlı
+Pozisyonu sil
+Vazgeç
+Kaydet
+Pozisyonum
+Düzenle
+Ekle
+Piyasa değeri
+Maliyet
+Portföydeki payı
+Kâr / zarar
+Bu varlığa henüz sahip değilsin. Adet veya tutar girmek için “Ekle”yi kullan.
+Performans
+Temel veriler
+Hakkında
+Önceki kapanış
+Gün içi en yüksek
+Gün içi en düşük
+52 hf. en yüksek
+52 hf. en düşük
+Hacim
+Ort. hacim
+Piyasa değeri
+F/K
+Tahmini F/K
+HBK
+PD/DD
+Temettü verimi
+Beta
+TER
+Fon büyüklüğü
+İhraççı
+Kategori
+Genel
+Görünüm
+Sistem
+Açık
+Koyu
+Dil
+Gösterim para birimi
+Fiyatlar
+Yenileme sıklığı
+Menü çubuğunda göster
+Yalnızca simge
+Fiyatlar, pozisyonlar ve toplamlar gösterim para biriminde gösterilir. Grafikler işlem para birimini kullanır.
+Çubuk
+Alttaki çubukta neyin görüneceğini seç. Sıralamak için kutucukları sürükle.
+Aracı kurum
+Yüklüyse aracı kurumun uygulamasını, değilse tarayıcıda resmi giriş sayfasını açar. Tarayıcı oturumunu açık tutar – Tickerbird giriş bilgilerini asla saklamaz.
+Tickerbird’dan çık
+Seans sonrası
+Seans öncesi
+Piyasa açık
+Piyasa kapalı
+Tüm portföyler
+Portföyler
+Portföyü sil
+Yeni portföy, ör. Trade Republic
+Yedekleme
+Dışa aktar…
+İçe aktar…
+Dışa aktarıldı.
+Dışa aktarma başarısız.
+İçe aktarıldı.
+Bu dosya bir Tickerbird yedeği değil.
+Favorileri, portföyleri, çubuğu ve alarmları bir dosyaya kaydeder.
+Yıllık temettü
+Temettü hak kesim tarihi
+Bitti
+Favorilerinden
+Popüler
+Ya da başka bir şey aramak için yukarıya yaz.
+Yukarıya bir ad, sembol veya ISIN yaz.
+Klavye kısayolu ⌥⌘S
+⌥⌘S Tickerbird’ı her yerden açar. İçinde: ⌘F arama, Esc kenar panelini kapatır.
+Mac açılınca otomatik başlat
+Daha az
+Daha fazla
+Fiyat şunun üstünde
+Fiyat şunun altında
+Günlük hareket ±%
+Fiyat şunun üstüne çıktı
+Fiyat şunun altına düştü
+Bugünkü hareket
+tetiklendi
+Alarm tetiklendiğinde bir kez bildirim alırsın.
+Yatırım tavsiyesi değildir. Tüm bilgiler garantisizdir.
+Çık
+Tickerbird’dan çıkılsın mı?
+Geri dönmek için: ⌘+Boşluk → Tickerbird (veya Launchpad, Finder → Uygulamalar).
+Sürüm
+seçili
+Açılış
+Bu dosya okunamadı.
+İçe aktarılan pozisyonlar:
+Portföy içe aktar
+Soldan bir varlık seç.
+Büyüt
+Küçült
+Yeni portföy…
+Bu portföydeki tüm pozisyonlar silinecek.
+Pozisyonlarını veya işlemlerini aracı kurumundan CSV olarak dışa aktar ve Tickerbird simgesine sürükle. Pozisyonlar ve ortalama alış fiyatı tüm alım ve satımlardan hesaplanır.
+Örnek
+Endeksleri göster
+Endeksleri gizle
+Portföyü yeniden adlandır
+Alıştan beri
+Değiştirmek için tıkla
+Örnek Trade Republic: uygulamada profiline dokun → Hesap özetleri → İşlem dışa aktarma, “Tüm işlemler”i seç ve Oluştur’a dokun.
+Tercih edilen borsa
+ISIN ile içe aktarmada kotasyonu ve arama sonuçlarının sırasını belirler.
+Tickerbird'a hoş geldiniz
+Atla
+Tickerbird menü çubuğunda yaşar. Açmak için sağ üstteki grafik simgesine tıklayın.
+⌥⌘S, Tickerbird'ı her yerden açar.
+Çentikli MacBook'larda menü çubuğu doluysa simgeler çentiğin arkasında kalabilir. ⌥⌘S her zaman çalışır.
+Başla
+Çık, bir daha gösterme
+Portföyde gizle
+Portföyde göster
+Bu veri kaynağında mevcut değil.
+itibarıyla
+Fiyat yok
+Veri kaynağınızda bu borsa için fiyat yok.
+Veri yok.
+tahmini
+Sizin girdiğiniz fiyat, canlı fiyat yok.
+Fiyat gir
+Fiyatı düzenle
+Fiyat
+Takip eder
+Yok (sabit fiyat)
+Gümüş
+Bu kote için canlı fiyat yok. Güncel fiyatı girin, ör. aracı kurumunuzdan.
+Fiyat, siz değiştirene kadar seçilen referansla birlikte hareket eder.
+Başka bir değer…
+Bu referans için fiyat yok. Lütfen başka birini seçin.
+Fiyatsız eklendi – fiyatı elle girin:
+Ücretsiz fiyat kaynağı şu anda meşgul. Lütfen bir dakika sonra tekrar deneyin.
+Haberler
+Piyasa
+Bilançolar
+Temettüler
+Analistler
+Satın almalar
+Diğer
+Yenile
+Haberler yüklenemedi.
+Haber bulunamadı.
+Başlıklar Google News'ten. Tıklayınca orijinal kaynak açılır.
+Pencere boyutu
+Sıfırla
+Boyutu değiştirmek için sol alt köşeyi sürükle. Tickerbird bunu hatırlar.
+Portföy değerini göster
+Portföy değerini gizle
+En yeni
+En alakalı
+Hisseye göre
+Kaynağa göre
+Haber ara
+Sırala
+Haber kaynakları
+Yan paneldeki ve ayrıntılardaki varlıklarına ait başlıklar bu kaynaklardan gelir (Google News üzerinden).
+Daha fazla ülke
+Daha az ülke
+Kaynak seçilmedi: tüm kaynaklardan başlıklar.
+Değişim seçiciyi göster
+Portföy değerinin yanında Bugün % / Bugün ve Alıştan beri arasında seç.
+Toplamın yanındaki göz ile aynı.
+Fiyat alarmı
+Kapalı. Fiyatında bildirim almak için zile dokun.
+%@ bir günde ±%@ hareket ettiğinde veya %@ seviyesini geçtiğinde bildir.
+%@ bir günde ±%@ hareket ettiğinde bildir.
+%@, %@ seviyesini geçtiğinde bildir.
+Kesin fiyat alarmı
+Veri: Yahoo Finance, kısmen gecikmeli

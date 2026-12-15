@@ -1,0 +1,236 @@
+Favoritos
+Carteira
+Índices
+Moedas
+Cripto
+Commodities
+Todos
+Buscar ação, ETF, símbolo ou ISIN
+Buscar um ativo para sua carteira
+Buscar um índice ou ativo para a barra
+Nenhum resultado
+Adicionar aos favoritos
+Remover dos favoritos
+Adicionar posição
+Editar posição
+Adicionar à carteira
+Adicionar à barra
+Remover da barra
+Adicionar um índice ou ativo à barra
+Nenhuma posição ainda.\nAdicione uma com +.
+Busque acima e toque em ♡ para adicionar favoritos.
+Detalhes
+Fixar
+Desafixar
+Abrir no Ações
+Remover
+Valor da carteira
+Hoje
+un.
+Mostrar barra lateral
+Ocultar barra lateral
+Abrir
+Escolher corretora
+Corretora padrão
+Atualiza automaticamente
+Ajustes
+Restaurar índices padrão
+Restaurar padrão
+Fechar
+Ação
+Fundo
+Moeda
+Commodity
+hoje
+1 semana
+1 mês
+1 ano
+desde o início
+6 meses
+No ano
+3 anos
+5 anos
+10 anos
+Sem dados de cotação
+Quantidade
+Valor
+Valor atual
+Investido (opcional, para ganho/perda)
+A quantidade é calculada pela cotação atual
+Preço médio de compra
+opcional
+Excluir posição
+Cancelar
+Salvar
+Minha posição
+Editar
+Adicionar
+Valor de mercado
+Custo total
+Peso na carteira
+Ganho / perda
+Você ainda não tem este ativo. Use “Adicionar” para informar quantidade ou valor.
+Desempenho
+Indicadores
+Sobre
+Fech. anterior
+Máxima do dia
+Mínima do dia
+Máxima 52 sem.
+Mínima 52 sem.
+Volume
+Volume médio
+Valor de mercado
+P/L
+P/L projetado
+LPA
+P/VP
+Dividend yield
+Beta
+Taxa (TER)
+Patrimônio do fundo
+Gestora
+Categoria
+Geral
+Aparência
+Sistema
+Claro
+Escuro
+Idioma
+Moeda de exibição
+Cotações
+Atualizar a cada
+Mostrar na barra de menus
+Só ícone
+Cotações, posições e totais são exibidos na moeda de exibição. Os gráficos usam a moeda de negociação.
+Barra
+Escolha o que aparece na barra inferior. Arraste os blocos para reordenar.
+Corretora
+Abre o app da corretora se estiver instalado; senão, a página oficial de login no navegador. O navegador mantém você conectado – o Tickerbird nunca guarda dados de acesso.
+Encerrar Tickerbird
+Pós-mercado
+Pré-mercado
+Mercado aberto
+Mercado fechado
+Todas as carteiras
+Carteiras
+Excluir carteira
+Nova carteira, ex. Trade Republic
+Backup
+Exportar…
+Importar…
+Exportado.
+Falha ao exportar.
+Importado.
+Este arquivo não é um backup do Tickerbird.
+Salva favoritos, carteiras, barra e alertas em um arquivo.
+Dividendos por ano
+Data ex-dividendo
+OK
+Dos seus favoritos
+Populares
+Ou digite acima para buscar outra coisa.
+Digite acima um nome, símbolo ou ISIN.
+Atalho de teclado ⌥⌘S
+⌥⌘S abre o Tickerbird de qualquer lugar. Dentro: ⌘F busca, Esc fecha o painel lateral.
+Abrir automaticamente ao iniciar o Mac
+Menos
+Mais
+Preço acima de
+Preço abaixo de
+Variação diária ±%
+O preço subiu acima de
+O preço caiu abaixo de
+Variação de hoje
+disparado
+Você receberá uma notificação única quando o alerta disparar.
+Não é recomendação de investimento. Informações sem garantia.
+Encerrar
+Encerrar o Tickerbird?
+Para voltar: ⌘+Espaço → Tickerbird (ou Launchpad, Finder → Aplicativos).
+Versão
+selecionados
+Abertura
+Não foi possível ler este arquivo.
+Posições importadas:
+Importar carteira
+Selecione um ativo à esquerda.
+Ampliar
+Reduzir
+Nova carteira…
+Todas as posições desta carteira serão removidas.
+Exporte posições ou transações da sua corretora em CSV e arraste o arquivo para o ícone do Tickerbird. Posições e preço médio de compra são calculados a partir de todas as compras e vendas.
+Exemplo
+Mostrar índices
+Ocultar índices
+Renomear carteira
+Desde a compra
+Clique para alternar
+Exemplo Trade Republic: no app toque no perfil → Extratos → Exportação de transações, escolha “Todas as transações” e toque em Criar.
+Bolsa preferida
+Define a cotação ao importar por ISIN e a ordem dos resultados de pesquisa.
+Bem-vindo ao Tickerbird
+Pular
+O Tickerbird fica na barra de menus. Clique no ícone de gráfico no canto superior direito para abri-lo.
+⌥⌘S abre o Tickerbird de qualquer lugar.
+Em um MacBook com notch, ícones da barra de menus podem ficar escondidos atrás dele quando a barra está cheia. ⌥⌘S sempre funciona.
+Começar
+Sair, não mostrar novamente
+Ocultar da carteira
+Mostrar na carteira
+Não disponível nesta fonte de dados.
+às
+Sem cotação
+Sua fonte de dados não tem cotação para esta listagem.
+Nenhum dado disponível.
+estimado
+Preço inserido por você, sem cotação ao vivo.
+Inserir preço
+Editar preço
+Preço
+Segue
+Nenhuma (preço fixo)
+Prata
+Sem cotação ao vivo para este ativo. Insira o preço atual, p. ex. da sua corretora.
+O preço acompanha a referência escolhida até você alterá-lo.
+Outro ativo…
+Sem cotação para esta referência. Escolha outra.
+Adicionado sem cotação – insira manualmente:
+A fonte gratuita de cotações está ocupada. Tente novamente em um minuto.
+Notícias
+Mercado
+Resultados
+Dividendos
+Analistas
+Aquisições
+Outros
+Atualizar
+Não foi possível carregar as notícias.
+Nenhuma notícia encontrada.
+Manchetes do Google News. O clique abre a fonte original.
+Tamanho da janela
+Redefinir
+Arraste o canto inferior esquerdo para mudar o tamanho. O Tickerbird o mantém.
+Mostrar valor da carteira
+Ocultar valor da carteira
+Mais recentes
+Mais relevantes
+Por ação
+Por fonte
+Pesquisar notícias
+Ordenar
+Fontes de notícias
+As manchetes dos seus ativos no painel lateral e nos detalhes vêm destas fontes (via Google News).
+Mais países
+Menos países
+Nenhuma fonte selecionada: manchetes de todas as fontes.
+Mostrar seletor de variação
+Escolha entre Hoje % / Hoje e Desde a compra ao lado do valor da carteira.
+Igual ao olho ao lado do total.
+Alerta de preço
+Desligado. Toque no sino para ser avisado no seu preço.
+Avisar-me quando %@ variar ±%@ num dia ou cruzar %@.
+Avisar-me quando %@ variar ±%@ num dia.
+Avisar-me quando %@ cruzar %@.
+Alerta de preço exato
+Dados: Yahoo Finance, em parte com atraso

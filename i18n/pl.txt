@@ -1,0 +1,236 @@
+Ulubione
+Portfel
+Indeksy
+Waluty
+Krypto
+Surowce
+Wszystkie
+Szukaj akcji, ETF, symbolu lub ISIN
+Szukaj waloru do portfela
+Szukaj indeksu lub waloru do paska
+Brak wyników
+Dodaj do ulubionych
+Usuń z ulubionych
+Dodaj pozycję
+Edytuj pozycję
+Dodaj do portfela
+Dodaj do paska
+Usuń z paska
+Dodaj indeks lub walor do paska
+Brak pozycji.\nDodaj ją za pomocą +.
+Wyszukaj powyżej i stuknij ♡, aby dodać ulubione.
+Szczegóły
+Przypnij
+Odepnij
+Otwórz w Giełdzie
+Usuń
+Wartość portfela
+Dziś
+szt.
+Pokaż pasek boczny
+Ukryj pasek boczny
+Otwórz
+Wybierz brokera
+Domyślny broker
+Aktualizuje się automatycznie
+Ustawienia
+Przywróć domyślne indeksy
+Przywróć domyślne
+Zamknij
+Akcja
+Fundusz
+Waluta
+Surowiec
+dziś
+1 tydzień
+1 miesiąc
+1 rok
+od początku
+6 miesięcy
+Od pocz. roku
+3 lata
+5 lat
+10 lat
+Brak danych o kursie
+Liczba
+Kwota
+Bieżąca wartość
+Zainwestowano (opcjonalnie, do zysku/straty)
+Liczba jest obliczana z bieżącego kursu
+Śr. cena zakupu
+opcjonalnie
+Usuń pozycję
+Anuluj
+Zachowaj
+Moja pozycja
+Edytuj
+Dodaj
+Wartość rynkowa
+Koszt zakupu
+Udział w portfelu
+Zysk / strata
+Nie masz jeszcze tego waloru. Użyj „Dodaj”, aby wpisać liczbę lub kwotę.
+Wyniki
+Kluczowe wskaźniki
+Informacje
+Poprz. zamknięcie
+Maks. dzienne
+Min. dzienne
+Maks. 52 tyg.
+Min. 52 tyg.
+Wolumen
+Śr. wolumen
+Kapitalizacja
+C/Z
+Prognozowane C/Z
+EPS
+C/WK
+Stopa dywidendy
+Beta
+TER
+Wartość funduszu
+Emitent
+Kategoria
+Ogólne
+Wygląd
+Systemowy
+Jasny
+Ciemny
+Język
+Waluta wyświetlania
+Kursy
+Odświeżaj co
+Pokaż na pasku menu
+Tylko ikona
+Kursy, pozycje i sumy są pokazywane w walucie wyświetlania. Wykresy używają waluty notowania.
+Pasek
+Wybierz, co pojawia się na dolnym pasku. Przeciągaj kafelki, aby zmienić kolejność.
+Broker
+Otwiera aplikację brokera, jeśli jest zainstalowana, w przeciwnym razie jego oficjalną stronę logowania w przeglądarce. Przeglądarka utrzymuje zalogowanie – Tickerbird nigdy nie zapisuje danych logowania.
+Zakończ Tickerbird
+Po sesji
+Przed sesją
+Giełda otwarta
+Giełda zamknięta
+Wszystkie portfele
+Portfele
+Usuń portfel
+Nowy portfel, np. Trade Republic
+Kopia zapasowa
+Eksportuj…
+Importuj…
+Wyeksportowano.
+Eksport nie powiódł się.
+Zaimportowano.
+Ten plik nie jest kopią Tickerbird.
+Zapisuje ulubione, portfele, pasek i alerty w pliku.
+Dywidenda rocznie
+Dzień odcięcia dywidendy
+Gotowe
+Z ulubionych
+Popularne
+Albo wpisz powyżej, aby szukać czegoś innego.
+Wpisz powyżej nazwę, symbol lub ISIN.
+Skrót klawiszowy ⌥⌘S
+⌥⌘S otwiera Tickerbird z dowolnego miejsca. W środku: ⌘F szukaj, Esc zamyka panel boczny.
+Otwieraj automatycznie przy starcie Maca
+Mniej
+Więcej
+Kurs powyżej
+Kurs poniżej
+Zmiana dzienna ±%
+Kurs wzrósł powyżej
+Kurs spadł poniżej
+Zmiana dziś
+uruchomiony
+Otrzymasz jednorazowe powiadomienie, gdy alert się uruchomi.
+To nie jest doradztwo inwestycyjne. Informacje bez gwarancji.
+Zakończ
+Zakończyć Tickerbird?
+Powrót: ⌘+Spacja → Tickerbird (lub Launchpad, Finder → Aplikacje).
+Wersja
+wybrane
+Otwarcie
+Nie można odczytać tego pliku.
+Zaimportowane pozycje:
+Importuj portfel
+Wybierz walor po lewej.
+Powiększ
+Pomniejsz
+Nowy portfel…
+Wszystkie pozycje w tym portfelu zostaną usunięte.
+Wyeksportuj stan lub transakcje od brokera jako plik CSV i przeciągnij go na ikonę Tickerbird. Stan i średnia cena zakupu są liczone ze wszystkich kupna i sprzedaży.
+Przykład
+Pokaż indeksy
+Ukryj indeksy
+Zmień nazwę portfela
+Od zakupu
+Kliknij, aby przełączyć
+Przykład Trade Republic: w aplikacji stuknij profil → Wyciągi → Eksport transakcji, wybierz „Wszystkie transakcje” i stuknij Utwórz.
+Preferowana giełda
+Określa notowanie przy imporcie po ISIN i kolejność wyników wyszukiwania.
+Witaj w Tickerbird
+Pomiń
+Tickerbird działa na pasku menu. Kliknij ikonę wykresu w prawym górnym rogu, aby go otworzyć.
+⌥⌘S otwiera Tickerbird z dowolnego miejsca.
+Na MacBooku z notchem ikony paska menu mogą się za nim chować, gdy pasek jest pełny. ⌥⌘S działa zawsze.
+Zaczynamy
+Zakończ, nie pokazuj więcej
+Ukryj w portfelu
+Pokaż w portfelu
+Niedostępne w tym źródle danych.
+stan na
+Brak kursu
+Twoje źródło danych nie ma kursu dla tego notowania.
+Brak dostępnych danych.
+szacunkowo
+Kurs wpisany przez Ciebie, brak kursu na żywo.
+Wpisz kurs
+Zmień kurs
+Kurs
+Podąża za
+Brak (stały kurs)
+Srebro
+Brak kursu na żywo dla tego notowania. Wpisz aktualny kurs, np. z aplikacji brokera.
+Kurs będzie zmieniał się wraz z wybranym odniesieniem, dopóki go nie zmienisz.
+Inny walor…
+Brak kursu dla tego odniesienia. Wybierz inne.
+Dodano bez kursu – wpisz go ręcznie:
+Darmowe źródło kursów jest zajęte. Spróbuj ponownie za minutę.
+Wiadomości
+Rynek
+Wyniki
+Dywidendy
+Analitycy
+Przejęcia
+Inne
+Odśwież
+Nie udało się wczytać wiadomości.
+Nie znaleziono wiadomości.
+Nagłówki z Google News. Kliknięcie otwiera oryginalne źródło.
+Rozmiar okna
+Resetuj
+Przeciągnij lewy dolny róg, aby zmienić rozmiar. Tickerbird go zapamięta.
+Pokaż wartość portfela
+Ukryj wartość portfela
+Najnowsze
+Najtrafniejsze
+Według akcji
+Według źródła
+Szukaj wiadomości
+Sortuj
+Źródła wiadomości
+Nagłówki o Twoich walorach w panelu bocznym i w szczegółach pochodzą z tych źródeł (przez Google News).
+Więcej krajów
+Mniej krajów
+Nie wybrano źródła: nagłówki ze wszystkich źródeł.
+Pokaż wybór zmiany
+Wybierz obok wartości portfela: Dziś % / Dziś lub Od zakupu.
+Tak jak oko obok sumy.
+Alert cenowy
+Wyłączony. Stuknij dzwonek, aby dostać powiadomienie przy Twojej cenie.
+Powiadom mnie, gdy %@ zmieni się o ±%@ w ciągu dnia lub przekroczy %@.
+Powiadom mnie, gdy %@ zmieni się o ±%@ w ciągu dnia.
+Powiadom mnie, gdy %@ przekroczy %@.
+Dokładny alert cenowy
+Dane: Yahoo Finance, częściowo opóźnione

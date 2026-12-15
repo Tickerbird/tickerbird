@@ -1,0 +1,236 @@
+Favoriten
+Portfolio
+Indizes
+Devisen
+Krypto
+Rohstoffe
+Alle
+Aktie, ETF, Symbol oder ISIN suchen
+Wert für dein Portfolio suchen
+Index oder Wert für die Leiste suchen
+Keine Treffer
+Zu Favoriten hinzufügen
+Aus Favoriten entfernen
+Position hinzufügen
+Position bearbeiten
+Zum Portfolio hinzufügen
+Zur Leiste hinzufügen
+Aus der Leiste entfernen
+Index oder Wert zur Leiste hinzufügen
+Noch keine Positionen.\nMit + hinzufügen.
+Oben suchen und mit ♡ zu den Favoriten hinzufügen.
+Details
+Anpinnen
+Lösen
+In Aktien öffnen
+Entfernen
+Depotwert
+Heute
+Stk.
+Seitenleiste einblenden
+Seitenleiste ausblenden
+Öffnen
+Broker wählen
+Standard-Broker
+Aktualisiert sich automatisch
+Einstellungen
+Standard wiederherstellen
+Standard wiederherstellen
+Schließen
+Aktie
+Fonds
+Devisen
+Rohstoff
+heute
+1 Woche
+1 Monat
+1 Jahr
+seit Beginn
+6 Monate
+Lfd. Jahr
+3 Jahre
+5 Jahre
+10 Jahre
+Keine Kursdaten
+Stückzahl
+Betrag
+Aktueller Wert
+Investiert (optional, für Gewinn/Verlust)
+Stückzahl wird aus dem aktuellen Kurs berechnet
+Ø Kaufkurs
+optional
+Position löschen
+Abbrechen
+Sichern
+Meine Position
+Bearbeiten
+Hinzufügen
+Marktwert
+Einstandswert
+Portfolioanteil
+Gewinn / Verlust
+Du hältst diesen Wert nicht. Über „Hinzufügen“ trägst du Stückzahl oder Betrag ein.
+Performance
+Kennzahlen
+Über
+Vortag
+Tageshoch
+Tagestief
+52W-Hoch
+52W-Tief
+Volumen
+Ø Volumen
+Marktkap.
+KGV
+KGV (erw.)
+Gewinn/Aktie
+KBV
+Div.-Rendite
+Beta
+TER
+Fondsvolumen
+Anbieter
+Kategorie
+Allgemein
+Darstellung
+System
+Hell
+Dunkel
+Sprache
+Anzeigewährung
+Kurse
+Aktualisieren alle
+In Menüleiste zeigen
+Nur Symbol
+Kurse, Positionen und Depotsummen werden in der Anzeigewährung gezeigt. Charts nutzen die Handelswährung.
+Leiste
+Wähle, was unten in der Leiste erscheint. Kacheln dort per Ziehen sortieren.
+Broker
+Öffnet die App des Brokers, falls installiert, sonst die offizielle Login-Seite im Browser. Der Browser hält dich angemeldet – Tickerbird speichert nie Zugangsdaten.
+Tickerbird beenden
+Nachbörslich
+Vorbörslich
+Börse geöffnet
+Börse geschlossen
+Alle Depots
+Depots
+Depot löschen
+Neues Depot, z. B. Trade Republic
+Sicherung
+Exportieren…
+Importieren…
+Exportiert.
+Export fehlgeschlagen.
+Importiert.
+Diese Datei ist keine Tickerbird-Sicherung.
+Speichert Favoriten, Depots, Leiste und Alarme als Datei.
+Dividende p. a.
+Ex-Tag
+Fertig
+Aus deinen Favoriten
+Beliebt
+Oder oben tippen, um nach allem anderen zu suchen.
+Oben Name, Symbol oder ISIN eingeben.
+Tastenkürzel ⌥⌘S
+⌥⌘S öffnet Tickerbird von überall. Darin: ⌘F Suche, Esc schließt die Seitenleiste.
+Beim Mac-Start automatisch öffnen
+Weniger
+Mehr
+Kurs über
+Kurs unter
+Tagesbewegung ±%
+Kurs ist gestiegen über
+Kurs ist gefallen unter
+Heutige Bewegung
+ausgelöst
+Du bekommst einmalig eine Mitteilung, sobald der Alarm auslöst.
+Keine Anlageberatung. Alle Angaben ohne Gewähr.
+Beenden
+Tickerbird beenden?
+Zurück mit ⌘+Leertaste → Tickerbird (oder Launchpad, Finder → Programme).
+Version
+ausgewählt
+Eröffnung
+Diese Datei konnte nicht gelesen werden.
+Importierte Positionen:
+Portfolio importieren
+Wähle links einen Wert aus.
+Vergrößern
+Verkleinern
+Neues Depot…
+Alle Positionen in diesem Depot werden entfernt.
+Exportiere Bestand oder Transaktionen bei deinem Broker als CSV-Datei und zieh sie aufs Tickerbird-Symbol. Bestand und Ø-Kaufkurs werden aus allen Käufen und Verkäufen berechnet.
+Beispiel
+Indizes einblenden
+Indizes ausblenden
+Depot umbenennen
+Seit Kauf
+Klicken zum Umschalten
+Beispiel Trade Republic: In der App aufs Profil tippen → Kontoauszüge → Transaktionsexport, „Alle Transaktionen“ wählen und auf Erstellen tippen.
+Bevorzugter Börsenplatz
+Bestimmt den Handelsplatz beim Import per ISIN und die Reihenfolge der Suchtreffer.
+Willkommen bei Tickerbird
+Überspringen
+Tickerbird lebt in der Menüleiste. Klicke oben rechts auf das Chart-Symbol, um es zu öffnen.
+⌥⌘S öffnet Tickerbird von überall.
+Auf MacBooks mit Notch können Menüleisten-Symbole dahinter verschwinden, wenn die Leiste voll ist. ⌥⌘S funktioniert immer.
+Los geht's
+Beenden, nicht mehr zeigen
+Im Depot ausblenden
+Im Depot einblenden
+Bei dieser Datenquelle nicht verfügbar.
+Stand
+Kein Kurs
+Deine Datenquelle hat für diesen Börsenplatz keinen Kurs.
+Keine Daten verfügbar.
+geschätzt
+Von dir eingetragener Kurs, kein Live-Kurs.
+Kurs eintragen
+Kurs ändern
+Kurs
+Folgt
+Keine (fester Kurs)
+Silber
+Für dieses Listing gibt es keinen Live-Kurs. Trag den aktuellen Kurs ein, z. B. aus deiner Broker-App.
+Der Kurs bewegt sich dann mit der gewählten Referenz, bis du ihn änderst.
+Anderer Wert…
+Für diese Referenz gibt es keinen Kurs. Bitte wähle eine andere.
+Ohne Kurs übernommen – bitte Kurs eintragen:
+Die kostenlose Kursquelle ist gerade ausgelastet. Bitte in einer Minute erneut versuchen.
+Nachrichten
+Markt
+Quartalszahlen
+Dividenden
+Analysten
+Übernahmen
+Sonstiges
+Aktualisieren
+Nachrichten konnten nicht geladen werden.
+Keine Nachrichten gefunden.
+Schlagzeilen von Google News. Klick öffnet die Originalquelle.
+Fenstergröße
+Zurücksetzen
+Ecke unten links ziehen, um die Größe zu ändern. Tickerbird merkt sie sich.
+Depotwert anzeigen
+Depotwert ausblenden
+Neueste zuerst
+Relevanteste
+Nach Aktie
+Nach Quelle
+Nachrichten durchsuchen
+Sortieren
+Nachrichtenquellen
+Schlagzeilen zu deinen Werten in der Seitenleiste und in den Details kommen aus diesen Quellen (über Google News).
+Mehr Länder
+Weniger Länder
+Keine Quelle gewählt: Schlagzeilen aus allen Quellen.
+Kennzahl-Auswahl zeigen
+Neben dem Depotwert zwischen Heute % / Heute und Seit Kauf wählen.
+Wie das Auge neben der Summe.
+Preisalarm
+Aus. Tippe auf die Glocke, um bei deinem Preis benachrichtigt zu werden.
+Benachrichtige mich, wenn %@ sich an einem Tag um ±%@ bewegt oder %@ kreuzt.
+Benachrichtige mich, wenn %@ sich an einem Tag um ±%@ bewegt.
+Benachrichtige mich, wenn %@ %@ kreuzt.
+Genauer Preisalarm
+Daten: Yahoo Finance, teils verzögert

@@ -1,0 +1,236 @@
+Favoris
+Portefeuille
+Indices
+Devises
+Crypto
+Matières premières
+Tout
+Rechercher action, ETF, symbole ou ISIN
+Rechercher une valeur pour votre portefeuille
+Rechercher un indice ou une valeur pour la barre
+Aucun résultat
+Ajouter aux favoris
+Retirer des favoris
+Ajouter une position
+Modifier la position
+Ajouter au portefeuille
+Ajouter à la barre
+Retirer de la barre
+Ajouter un indice ou une valeur à la barre
+Aucune position.\nAjoutez-en une avec +.
+Recherchez ci-dessus et touchez ♡ pour ajouter des favoris.
+Détails
+Épingler
+Désépingler
+Ouvrir dans Bourse
+Supprimer
+Valeur du portefeuille
+Aujourd’hui
+act.
+Afficher la barre latérale
+Masquer la barre latérale
+Ouvrir
+Choisir le courtier
+Courtier par défaut
+Mise à jour automatique
+Réglages
+Rétablir les indices par défaut
+Rétablir par défaut
+Fermer
+Action
+Fonds
+Devise
+Matière première
+aujourd’hui
+1 semaine
+1 mois
+1 an
+depuis le début
+6 mois
+Depuis janv.
+3 ans
+5 ans
+10 ans
+Aucune donnée de cours
+Quantité
+Montant
+Valeur actuelle
+Investi (facultatif, pour plus/moins-value)
+La quantité est calculée à partir du cours actuel
+Prix d’achat moyen
+facultatif
+Supprimer la position
+Annuler
+Enregistrer
+Ma position
+Modifier
+Ajouter
+Valeur de marché
+Prix de revient
+Part du portefeuille
+Plus/moins-value
+Vous ne détenez pas encore cette valeur. Touchez « Ajouter » pour saisir une quantité ou un montant.
+Performance
+Indicateurs clés
+À propos
+Clôture veille
+Plus haut du jour
+Plus bas du jour
+Plus haut 52 sem.
+Plus bas 52 sem.
+Volume
+Volume moyen
+Capitalisation
+PER
+PER prévisionnel
+BPA
+P/B
+Rendement div.
+Bêta
+TER
+Encours du fonds
+Émetteur
+Catégorie
+Général
+Apparence
+Système
+Clair
+Sombre
+Langue
+Devise d’affichage
+Cours
+Actualiser toutes les
+Afficher dans la barre des menus
+Icône seule
+Les cours, positions et totaux sont affichés dans la devise d’affichage. Les graphiques utilisent la devise de cotation.
+Barre
+Choisissez ce qui apparaît dans la barre du bas. Faites glisser les tuiles pour les réordonner.
+Courtier
+Ouvre l’app du courtier si elle est installée, sinon sa page de connexion officielle dans votre navigateur. Le navigateur vous garde connecté – Tickerbird ne stocke jamais vos identifiants.
+Quitter Tickerbird
+Après clôture
+Pré-ouverture
+Marché ouvert
+Marché fermé
+Tous les portefeuilles
+Portefeuilles
+Supprimer le portefeuille
+Nouveau portefeuille, p. ex. Trade Republic
+Sauvegarde
+Exporter…
+Importer…
+Exporté.
+Échec de l’export.
+Importé.
+Ce fichier n’est pas une sauvegarde Tickerbird.
+Enregistre favoris, portefeuilles, barre et alertes dans un fichier.
+Dividendes par an
+Date ex-dividende
+Terminé
+Depuis vos favoris
+Populaires
+Ou tapez ci-dessus pour chercher autre chose.
+Saisissez un nom, un symbole ou un ISIN ci-dessus.
+Raccourci clavier ⌥⌘S
+⌥⌘S ouvre Tickerbird de partout. Dedans : ⌘F recherche, Échap ferme le panneau latéral.
+Ouvrir automatiquement au démarrage du Mac
+Moins
+Plus
+Cours au-dessus de
+Cours en dessous de
+Variation du jour ±%
+Le cours est passé au-dessus de
+Le cours est passé en dessous de
+Variation du jour
+déclenchée
+Vous recevrez une notification unique lorsque l’alerte se déclenche.
+Pas un conseil en investissement. Informations sans garantie.
+Quitter
+Quitter Tickerbird ?
+Pour revenir : ⌘+Espace → Tickerbird (ou Launchpad, Finder → Applications).
+Version
+sélectionnés
+Ouverture
+Impossible de lire ce fichier.
+Positions importées :
+Importer un portefeuille
+Sélectionnez une valeur à gauche.
+Agrandir
+Réduire
+Nouveau portefeuille…
+Toutes les positions de ce portefeuille seront supprimées.
+Exportez vos positions ou transactions depuis votre courtier en CSV et glissez le fichier sur l’icône Tickerbird. Positions et prix d’achat moyens sont calculés à partir de tous les achats et ventes.
+Exemple
+Afficher les indices
+Masquer les indices
+Renommer le portefeuille
+Depuis l’achat
+Cliquer pour changer
+Exemple Trade Republic : dans l’app, touchez votre profil → Relevés de compte → Export des transactions, choisissez « Toutes les transactions » puis Créer.
+Place boursière préférée
+Sert à choisir la cotation lors de l’import par ISIN et à trier les résultats de recherche.
+Bienvenue dans Tickerbird
+Passer
+Tickerbird se trouve dans la barre des menus. Cliquez sur l'icône de graphique en haut à droite pour l'ouvrir.
+⌥⌘S ouvre Tickerbird depuis n'importe où.
+Sur un MacBook avec encoche, les icônes de la barre des menus peuvent se cacher derrière lorsqu'elle est pleine. ⌥⌘S fonctionne toujours.
+Commencer
+Quitter, ne plus afficher
+Masquer du portefeuille
+Afficher dans le portefeuille
+Non disponible avec cette source de données.
+au
+Pas de cours
+Votre source de données n’a pas de cours pour cette cotation.
+Aucune donnée disponible.
+estimé
+Cours saisi par vous, pas de cours en direct.
+Saisir le cours
+Modifier le cours
+Cours
+Suit
+Aucune (cours fixe)
+Argent
+Pas de cours en direct pour cette cotation. Saisissez le cours actuel, p. ex. depuis votre courtier.
+Le cours évolue alors avec la référence choisie jusqu’à ce que vous le modifiiez.
+Autre valeur…
+Aucun cours pour cette référence. Veuillez en choisir une autre.
+Ajouté sans cours – saisissez-le manuellement :
+La source de cours gratuite est saturée. Veuillez réessayer dans une minute.
+Actualités
+Marché
+Résultats
+Dividendes
+Analystes
+Rachats
+Autres
+Actualiser
+Impossible de charger les actualités.
+Aucune actualité trouvée.
+Titres de Google News. Un clic ouvre la source d’origine.
+Taille de la fenêtre
+Réinitialiser
+Faites glisser le coin inférieur gauche pour changer la taille. Tickerbird la conserve.
+Afficher la valeur du portefeuille
+Masquer la valeur du portefeuille
+Plus récentes
+Plus pertinentes
+Par action
+Par source
+Rechercher des actualités
+Trier
+Sources d’actualités
+Les titres sur vos valeurs dans le panneau latéral et les détails proviennent de ces sources (via Google News).
+Plus de pays
+Moins de pays
+Aucune source choisie : titres de toutes les sources.
+Afficher le sélecteur de variation
+Choisir entre Aujourd’hui % / Aujourd’hui et Depuis l’achat à côté de la valeur du portefeuille.
+Comme l’œil à côté du total.
+Alerte de cours
+Désactivée. Touchez la cloche pour être averti à votre prix.
+M’avertir quand %@ bouge de ±%@ en un jour ou franchit %@.
+M’avertir quand %@ bouge de ±%@ en un jour.
+M’avertir quand %@ franchit %@.
+Alerte de cours précise
+Données : Yahoo Finance, en partie différées
