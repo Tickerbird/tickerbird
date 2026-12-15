@@ -2,10 +2,21 @@
 <h1 align="center">Tickerbird</h1>
 <p align="center">Stocks, ETFs, crypto and your portfolio in the Mac menu bar.<br>Free, open source, no account, no tracking.</p>
 
-<p align="center">
-  <img src="docs/list.png" height="460" alt="List of favorites with prices and mini charts">
-  <img src="docs/detail.png" height="460" alt="Detail view of a stock with chart, alerts and statistics">
-</p>
+<p align="center"><img src="docs/overview.png" width="841" alt="Tickerbird window: favorites with prices and mini charts, next to it the details of Apple with chart and position"></p>
+
+<table align="center">
+  <tr>
+    <th>Portfolio</th>
+    <th>Light mode</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td><img src="docs/portfolio.png" height="380" alt="Portfolio with total value, daily change and positions"></td>
+    <td><img src="docs/light.png" height="380" alt="Favorites in light mode"></td>
+    <td><img src="docs/settings.png" height="380" alt="Settings for language, currency, refresh rate and menu bar"></td>
+  </tr>
+</table>
+<p align="center"><sub>The portfolio shown is made up.</sub></p>
 
 ## Install
 
