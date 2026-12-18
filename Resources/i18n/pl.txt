@@ -234,6 +234,6 @@ Powiadom mnie, gdy %@ zmieni się o ±%@ w ciągu dnia.
 Powiadom mnie, gdy %@ przekroczy %@.
 Dokładny alert cenowy
 Dane: Yahoo Finance, częściowo opóźnione
-
-
-
+Przyciski wiersza
+Wybierz, które przyciski pojawiają się po wskazaniu wiersza. Kliknij wiersz prawym przyciskiem, aby zobaczyć wszystkie akcje.
+Usuń z paska menu

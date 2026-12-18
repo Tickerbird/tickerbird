@@ -31,7 +31,8 @@ struct ContentView: View {
     @AppStorage("showIndices") private var showIndices = true
     @AppStorage("rowMetric") private var rowMetric = 0
     @AppStorage("hideTotal") private var hideTotal = false
-    @AppStorage(RowButton.key) private var hiddenRowButtons = ""   // observe only: redraw the buttons
+    @AppStorage(RowButton.key) private var hiddenRowButtons = RowButton.defaultHidden   // observe only: redraw the buttons
+    @State private var splitterHover = false
     @AppStorage("showMetric") private var showMetric = false   // Kennzahl-Auswahl neben dem Depotwert (Einstellungen)
     @AppStorage("starterDone") private var starterDone = false
     @AppStorage("introDone") private var introDone = false
@@ -126,7 +127,7 @@ struct ContentView: View {
         if let msg = store.importMessage {
             HStack(spacing: 8) {
                 Image(systemName: "tray.and.arrow.down.fill").foregroundStyle(Color.accentColor)
-                Text(msg).font(.system(size: 12)).lineLimit(3)
+                Text(msg).font(.callout).lineLimit(3)
                 Spacer()
                 Button { store.importMessage = nil } label: { Image(systemName: "xmark") }
                     .buttonStyle(HoverButtonStyle()).foregroundStyle(.secondary)
@@ -213,24 +214,20 @@ struct ContentView: View {
     private var splitter: some View {
         Divider().opacity(0.5)
             .overlay {
+                Rectangle().fill(.separator).frame(width: 3)
+                    .opacity(splitterHover || resizeStart != nil ? 1 : 0)
+                    .animation(.easeOut(duration: 0.15), value: splitterHover)
                 Color.clear.frame(width: 9).contentShape(Rectangle())
-                    .onHover { $0 ? NSCursor.resizeLeftRight.push() : NSCursor.pop() }
+                    .onHover { splitterHover = $0; $0 ? NSCursor.resizeLeftRight.push() : NSCursor.pop() }
                     .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .global)
                         .onChanged { g in
                             let start = resizeStart ?? (panelHeight, listWidth, sideWidth)
                             resizeStart = start
-                            listWidth = Self.splitList(start.l, start.s, dx: Double(g.translation.width), keepTotal: !fullWindow)
+                            listWidth = splitList(start.l, start.s, dx: Double(g.translation.width), keepTotal: !fullWindow)
                             if !fullWindow { sideWidth = start.l + start.s - listWidth }
                         }
                         .onEnded { _ in resizeStart = nil })
             }
-    }
-
-    /// New list width after dragging by dx (> 0 = right). keepTotal: the sidebar takes the rest (380…1000).
-    static func splitList(_ l: Double, _ s: Double, dx: Double, keepTotal: Bool) -> Double {
-        var lo = 340.0, hi = 560.0
-        if keepTotal { lo = max(lo, l + s - 1000); hi = min(hi, l + s - 380) }
-        return lo <= hi ? min(max(l - dx, lo), hi) : l
     }
 
     private func toggleNews() {
@@ -250,7 +247,7 @@ struct ContentView: View {
                 }
                 Button(action: toggleFullWindow) {
                     Image(systemName: fullWindow ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                        .font(.system(size: 13))
+                        .font(.body)
                 }
                 .buttonStyle(HoverButtonStyle())
                 .foregroundStyle(.secondary)
@@ -266,12 +263,12 @@ struct ContentView: View {
                     Spacer()
                     if tab == .portfolio {
                         Button { ImportActions.chooseFile() } label: {
-                            Image(systemName: "tray.and.arrow.down").font(.system(size: 12, weight: .semibold))
+                            Image(systemName: "tray.and.arrow.down").font(.callout.weight(.semibold))
                         }
                         .buttonStyle(HoverButtonStyle())
                         .help(t("Import a portfolio") + " (CSV)")
                         Button { startSearch(.portfolio) } label: {
-                            Image(systemName: "plus").font(.system(size: 12, weight: .semibold))
+                            Image(systemName: "plus").font(.callout.weight(.semibold))
                         }
                         .buttonStyle(HoverButtonStyle())
                         .help(t("Add a position"))
@@ -316,7 +313,7 @@ struct ContentView: View {
             }
         }
         .padding(.horizontal, 8).padding(.vertical, 6)
-        .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 7))
+        .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 7))
         .overlay(RoundedRectangle(cornerRadius: 7)
             .stroke(target == .favorites ? .clear : Color.accentColor.opacity(0.7), lineWidth: 1))
     }
@@ -341,9 +338,9 @@ struct ContentView: View {
                 HStack {
                     Image(systemName: target == .portfolio ? "briefcase" : "rectangle.split.3x1")
                         .foregroundStyle(Color.accentColor)
-                    Text(modeTitle).font(.system(size: 13, weight: .semibold))
+                    Text(modeTitle).font(.body.weight(.semibold))
                     Spacer()
-                    Button(t("Done")) { cancelSearch() }.buttonStyle(HoverButtonStyle()).font(.system(size: 12))
+                    Button(t("Done")) { cancelSearch() }.buttonStyle(HoverButtonStyle()).font(.callout)
                 }
                 .transition(.opacity)
             }
@@ -351,25 +348,25 @@ struct ContentView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         if target == .indexBar {
-                            Text(t("Popular")).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+                            Text(t("Popular")).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                             FlowChips(items: Store.catalog.filter { barFilter == nil || BarKind.of($0.0) == barFilter }) { sym, name in
                                 if store.inBar(sym) { store.removeIndex(sym) } else { store.addToBar(sym, name) }
                             } isOn: { store.inBar($0) }
                             Text(t("Or type above to search for anything else."))
-                                .font(.system(size: 11)).foregroundStyle(.tertiary)
+                                .font(.subheadline).foregroundStyle(.tertiary)
                         } else if target == .portfolio {
                             let candidates = store.favorites.filter { store.position($0) == nil }
                             if !candidates.isEmpty {
-                                Text(t("From your favorites")).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
+                                Text(t("From your favorites")).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                                 ForEach(candidates) { it in
                                     HStack {
-                                        Text(it.name).font(.system(size: 13)).lineLimit(1)
-                                        Text(it.symbol).font(.system(size: 11)).foregroundStyle(.secondary)
+                                        Text(it.name).font(.body).lineLimit(1)
+                                        Text(it.symbol).font(.subheadline).foregroundStyle(.secondary)
                                         Spacer()
                                         Image(systemName: "plus.circle").foregroundStyle(.secondary)
                                     }
                                     .padding(.vertical, 6).padding(.horizontal, 6)
-                                    .background(hovered == "c:" + it.symbol ? Color.primary.opacity(0.06) : .clear,
+                                    .background(hovered == "c:" + it.symbol ? Color(nsColor: .secondarySystemFill) : .clear,
                                                 in: RoundedRectangle(cornerRadius: 6))
                                     .contentShape(Rectangle())
                                     .onHover { hovered = $0 ? "c:" + it.symbol : nil }
@@ -377,7 +374,7 @@ struct ContentView: View {
                                 }
                             }
                             Text(t("Type a name, symbol or ISIN above."))
-                                .font(.system(size: 11)).foregroundStyle(.tertiary)
+                                .font(.subheadline).foregroundStyle(.tertiary)
                             ImportHint().padding(.top, 6)
                         }
                     }
@@ -399,15 +396,15 @@ struct ContentView: View {
                 ForEach(filteredResults) { r in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(r.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                            Text(r.name).font(.body.weight(.medium)).lineLimit(1)
                             Text("\(r.symbol) · \(r.type) · \(r.exchange)")
-                                .font(.system(size: 11)).foregroundStyle(.secondary)
+                                .font(.subheadline).foregroundStyle(.secondary)
                         }
                         Spacer()
                         addButton(r)
                     }
                     .padding(.vertical, 8).padding(.horizontal, 6)
-                    .background(hovered == "s:" + r.symbol ? Color.primary.opacity(0.06) : .clear,
+                    .background(hovered == "s:" + r.symbol ? Color(nsColor: .secondarySystemFill) : .clear,
                                 in: RoundedRectangle(cornerRadius: 6))
                     .contentShape(Rectangle())
                     .onHover { hovered = $0 ? "s:" + r.symbol : nil }
@@ -427,7 +424,7 @@ struct ContentView: View {
                 if inBar { store.removeIndex(r.symbol) } else { store.addToBar(r.symbol, r.name) }
             } label: {
                 Image(systemName: inBar ? "checkmark.circle.fill" : "plus.circle")
-                    .font(.system(size: 17)).foregroundStyle(inBar ? Color.up : .secondary)
+                    .font(.title2).foregroundStyle(inBar ? Color.up : .secondary)
             }
             .buttonStyle(.plain)
             .help(t(inBar ? "Remove from bar" : "Add to bar"))
@@ -466,10 +463,10 @@ struct ContentView: View {
     private var introCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(t("Welcome to Tickerbird")).font(.system(size: 13, weight: .semibold))
+                Text(t("Welcome to Tickerbird")).font(.body.weight(.semibold))
                 Spacer()
                 Button(t("Skip")) { introDone = true }
-                    .buttonStyle(HoverButtonStyle()).font(.system(size: 11)).foregroundStyle(.secondary)
+                    .buttonStyle(HoverButtonStyle()).font(.subheadline).foregroundStyle(.secondary)
             }
             introLine("menubar.rectangle", t("Tickerbird lives in your menu bar. Click the chart icon at the top right to open it."))
             introLine("command", t("⌥⌘S opens Tickerbird from anywhere."))
@@ -477,7 +474,7 @@ struct ContentView: View {
             Divider()
             HStack {
                 Image(systemName: "power").frame(width: 18).foregroundStyle(.secondary)
-                Text(t("Open automatically when Mac starts")).font(.system(size: 11))
+                Text(t("Open automatically when Mac starts")).font(.subheadline)
                 Spacer()
                 Toggle("", isOn: Binding(get: { store.launchAtLogin }, set: { _ = store.setLaunchAtLogin($0) }))
                     .toggleStyle(.switch).labelsHidden().controlSize(.mini)
@@ -489,14 +486,14 @@ struct ContentView: View {
             }
         }
         .padding(10)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+        .background(Color(nsColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
     }
 
     /// Hinweis, wenn der Datenanbieter nicht liefert (kein/falscher Schlüssel, Limit)
     private func issueBanner(_ issue: MarketError) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "hourglass").foregroundStyle(.orange)
-            Text(t(issue.message)).font(.system(size: 11)).fixedSize(horizontal: false, vertical: true)
+            Text(t(issue.message)).font(.subheadline).fixedSize(horizontal: false, vertical: true)
             Spacer()
         }
         .padding(10)
@@ -506,7 +503,7 @@ struct ContentView: View {
     private func introLine(_ icon: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 6) {
             Image(systemName: icon).frame(width: 18).foregroundStyle(.secondary)
-            Text(text).font(.system(size: 11)).fixedSize(horizontal: false, vertical: true)
+            Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -514,7 +511,7 @@ struct ContentView: View {
     private var starterPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(t("Popular")).font(.system(size: 12, weight: .semibold))
+                Text(t("Popular")).font(.callout.weight(.semibold))
                 Spacer()
                 Button(t("Done")) { starterDone = true }
                     .buttonStyle(.borderedProminent).controlSize(.small)
@@ -524,7 +521,7 @@ struct ContentView: View {
             } isOn: { store.isFavorite($0) }
         }
         .padding(10)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+        .background(Color(nsColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
     }
 
     private var list: some View {
@@ -551,7 +548,7 @@ struct ContentView: View {
                     if tab == .portfolio { ImportHint().padding(.top, 10) }
                     Spacer()
                 }
-                .foregroundStyle(.secondary).font(.system(size: 12))
+                .foregroundStyle(.secondary).font(.callout)
             } else {
                 ScrollView {
                     VStack(spacing: 0) {
@@ -593,7 +590,7 @@ struct ContentView: View {
                 RoundedRectangle(cornerRadius: 6).fill(
                     isDragged ? Color.primary.opacity(0.14)
                     : active ? Color.accentColor.opacity(0.25)
-                    : isHover ? Color.primary.opacity(0.06) : .clear)
+                    : isHover ? Color(nsColor: .secondarySystemFill) : .clear)
             )
             .overlay(alignment: .bottom) { if !isDragged { Divider().opacity(0.35) } }
             .overlay(alignment: .top) {
@@ -731,7 +728,7 @@ struct ContentView: View {
                     Button(t("New portfolio…")) { setSide(.settings, open: true) }
                 } label: {
                     Text(store.portfolios.count > 1 ? store.activePortfolioName : store.portfolios[0].name)
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.callout.weight(.semibold))
                 }
                 .menuStyle(.borderlessButton).fixedSize()
                 .modifier(HoverBackground())
@@ -739,7 +736,7 @@ struct ContentView: View {
                 .overlay(alignment: .leading) {
                     if renaming {
                         TextField("", text: $newName, prompt: Text(deleteTarget?.name ?? "Trade Republic"))
-                            .textFieldStyle(.roundedBorder).font(.system(size: 12))
+                            .textFieldStyle(.roundedBorder).font(.callout)
                             .frame(width: 180)
                             .onSubmit(finishRename)
                             .onExitCommand { renaming = false }
@@ -748,25 +745,25 @@ struct ContentView: View {
                 Spacer()
                 if confirmDelete {
                     Button(t("Cancel")) { confirmDelete = false }
-                        .buttonStyle(HoverButtonStyle()).font(.system(size: 11))
+                        .buttonStyle(HoverButtonStyle()).font(.subheadline)
                     Button(t("Delete portfolio")) {
                         if let p = deleteTarget { store.deletePortfolio(p.id) }
                         confirmDelete = false
                     }
-                    .buttonStyle(HoverButtonStyle()).font(.system(size: 11, weight: .semibold))
+                    .buttonStyle(HoverButtonStyle()).font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.down)
                 } else {
                     Button {
                         if renaming { finishRename() } else if let p = deleteTarget { newName = p.name; renaming = true }
                     } label: {
-                        Image(systemName: renaming ? "checkmark" : "pencil").font(.system(size: 11))
+                        Image(systemName: renaming ? "checkmark" : "pencil").font(.subheadline)
                     }
                     .buttonStyle(HoverButtonStyle())
                     .foregroundStyle(.secondary)
                     .disabled(deleteTarget == nil)
                     .help(t("Rename portfolio"))
                     Button { renaming = false; confirmDelete = true } label: {
-                        Image(systemName: "trash").font(.system(size: 11))
+                        Image(systemName: "trash").font(.subheadline)
                     }
                     .buttonStyle(HoverButtonStyle())
                     .foregroundStyle(.secondary)
@@ -776,17 +773,17 @@ struct ContentView: View {
             }
             if confirmDelete {
                 Text(t("All positions in this portfolio will be removed."))
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
             HStack(alignment: .top) {
                 // Großer Wert, Auge direkt dahinter, Tagesänderung darunter (ohne Wort „Depotwert“)
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
                         Text(hideTotal ? "••••••" : Fmt.price(store.depotValue, cur))
-                            .font(.system(size: 26, weight: .bold)).monospacedDigit()
+                            .font(.largeTitle.weight(.bold)).monospacedDigit()
                             .help(t("Portfolio value"))
                         Button { hideTotal.toggle() } label: {
-                            Image(systemName: hideTotal ? "eye.slash" : "eye").font(.system(size: 13))
+                            Image(systemName: hideTotal ? "eye.slash" : "eye").font(.body)
                                 .frame(width: 22, height: 22).contentShape(Rectangle())
                         }
                         .buttonStyle(.plain).foregroundStyle(.tertiary)
@@ -800,10 +797,10 @@ struct ContentView: View {
                                 .foregroundStyle(Color.trend(day)).fontWeight(.semibold)
                             Text(t("Today")).foregroundStyle(.secondary)
                         }
-                        .font(.system(size: 12)).monospacedDigit()
+                        .font(.callout).monospacedDigit()
                     }
                     if !hideTotal, let d = store.depotDividends {
-                        Text("\(t("Dividends p.a.")) ≈ \(Fmt.price(d, cur))").font(.system(size: 11))
+                        Text("\(t("Dividends p.a.")) ≈ \(Fmt.price(d, cur))").font(.subheadline)
                             .foregroundStyle(.secondary).monospacedDigit()
                     }
                 }
@@ -820,7 +817,7 @@ struct ContentView: View {
                             Text(metricName(rowMetric))
                             Image(systemName: "chevron.up.chevron.down").font(.system(size: 8, weight: .semibold))
                         }
-                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(.secondary)
                     }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                     .modifier(HoverBackground())
@@ -830,7 +827,7 @@ struct ContentView: View {
             }
         }
         .padding(10)
-        .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8))
+        .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 8))
     }
 
     // MARK: Indexleiste mit Drag & Drop
@@ -847,7 +844,7 @@ struct ContentView: View {
         } label: {
             HStack(spacing: 4) {
                 Spacer()
-                Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold))
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
                     .rotationEffect(.degrees(showIndices ? 0 : 180))
                     .padding(.horizontal, 10).padding(.vertical, 2)
                 Spacer()
@@ -876,7 +873,7 @@ struct ContentView: View {
                     Button { startSearch(.indexBar) } label: {
                         Image(systemName: "plus").font(.system(size: 14, weight: .semibold))
                             .frame(width: 40, height: 52)
-                            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 7))
+                            .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 7))
                     }
                     .buttonStyle(.plain).foregroundStyle(.secondary)
                     .help(t("Add an index or value to the bar"))
@@ -889,9 +886,9 @@ struct ContentView: View {
 
     private func chip(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).font(.system(size: 10, weight: .medium))
+            Text(title).font(.caption.weight(.medium))
                 .padding(.horizontal, 8).padding(.vertical, 3)
-                .background(Capsule().fill(selected ? Color.accentColor.opacity(0.85) : Color.primary.opacity(0.07)))
+                .background(Capsule().fill(selected ? Color.accentColor.opacity(0.85) : Color(nsColor: .secondarySystemFill)))
                 .foregroundStyle(selected ? Color.white : Color.secondary)
         }
         .buttonStyle(.plain)
@@ -903,14 +900,14 @@ struct ContentView: View {
         let active = openSymbol == sym
         let isDragged = tileDrag?.symbol == sym
         return VStack(alignment: .leading, spacing: 2) {
-            Text(name).font(.system(size: 11, weight: .semibold)).lineLimit(1)
+            Text(name).font(.subheadline.weight(.semibold)).lineLimit(1)
             if let q = store.quotes[sym] {
-                Text(Fmt.number(q.price)).font(.system(size: 11)).monospacedDigit().lineLimit(1)
+                Text(Fmt.number(q.price)).font(.subheadline).monospacedDigit().lineLimit(1)
                 Text(Fmt.percent(q.changePercent))
-                    .font(.system(size: 10, weight: .semibold)).monospacedDigit()
+                    .font(.caption.weight(.semibold)).monospacedDigit()
                     .foregroundStyle(Color.trend(q.change))
             } else {
-                Text("–").font(.system(size: 11)).foregroundStyle(.secondary)
+                Text("–").font(.subheadline).foregroundStyle(.secondary)
             }
         }
         .frame(width: tileWidth - 16, alignment: .leading)
@@ -985,7 +982,7 @@ struct ContentView: View {
                     Circle().fill(store.loading ? Color.orange : Color.up).frame(width: 6, height: 6)
                     Text(d.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(L.locale)))
                 }
-                .font(.system(size: 10)).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.secondary)
                 .help(t("Updates automatically"))
                 .padding(.trailing, 4)
             }
@@ -1002,300 +999,9 @@ struct ContentView: View {
             .help(t("Settings"))
         }
         .buttonStyle(HoverButtonStyle())
-        .font(.system(size: 12))
+        .font(.callout)
         .labelStyle(.titleAndIcon)
     }
 }
 
 /// Einfügemarke beim Verschieben
-struct InsertLine: View {
-    let horizontal: Bool
-    var body: some View {
-        Group {
-            if horizontal {
-                HStack(spacing: 0) {
-                    Circle().stroke(Color.accentColor, lineWidth: 2).frame(width: 7, height: 7)
-                    Rectangle().fill(Color.accentColor).frame(height: 2)
-                }
-            } else {
-                VStack(spacing: 0) {
-                    Circle().stroke(Color.accentColor, lineWidth: 2).frame(width: 7, height: 7)
-                    Rectangle().fill(Color.accentColor).frame(width: 2)
-                }
-            }
-        }
-        .allowsHitTesting(false)
-    }
-}
-
-/// Buttons shown when hovering a row; each can be turned off in Settings
-enum RowButton: String, CaseIterable {
-    case fav, pin, bar, alert, eye, add
-    static let key = "hiddenRowButtons"   // turned-off buttons, comma-separated
-    var label: String {
-        switch self {
-        case .fav: t("Favorites")
-        case .pin: t("Pin")
-        case .bar: t("Show in menu bar")
-        case .alert: t("Price alert")
-        case .eye: t("Hide from portfolio")
-        case .add: t("Add to portfolio")
-        }
-    }
-    var on: Bool { !(UserDefaults.standard.string(forKey: Self.key) ?? "").split(separator: ",").contains(Substring(rawValue)) }
-}
-
-struct IconButton: View {
-    let system: String
-    var tint: Color = .secondary
-    let help: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Image(systemName: system).font(.system(size: 12, weight: .medium))
-                .frame(width: 24, height: 24)
-                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 6))
-        }
-        .buttonStyle(.plain).foregroundStyle(tint)
-        .help(help)
-    }
-}
-
-// MARK: Zeile
-
-struct StockRow: View {
-    @EnvironmentObject var store: Store
-    let item: Item
-    let quote: Quote?
-    let showHolding: Bool
-    var hoverActions: AnyView? = nil
-    /// 0 Tag %, 1 Tag absolut, 2 seit Kauf %, 3 seit Kauf absolut (gilt für alle Zeilen)
-    @AppStorage("rowMetric") private var metric = 0
-    @AppStorage("hideTotal") private var hideTotal = false
-    /// Depotwert ausgeblendet: auch Stückzahl, Positionswert und Gewinn verbergen
-    private var masked: Bool { showHolding && hideTotal }
-
-    /// Text, Vorzeichenwert (für die Farbe) und Bezeichnung der gewählten Kennzahl
-    private func badge(_ q: Quote) -> (text: String, value: Double?, label: String) {
-        let pos = showHolding ? store.position(item) : nil
-        let shares = pos?.shares ?? 0
-        let cur = store.displayCurrency
-        func money(_ v: Double) -> String {
-            store.toDisplay(v, q.currency).map { Fmt.price($0, cur, signed: true) } ?? Fmt.price(v, q.currency, signed: true)
-        }
-        switch showHolding ? metric : metric % 2 {
-        case 1:
-            let v = showHolding ? q.change * shares : q.change
-            return (money(v), v, "Today")
-        case 2, 3:
-            guard let buy = pos?.buyPrice, buy > 0 else { return ("–", nil, "Since purchase") }
-            let v = (q.price - buy) * shares
-            return (metric == 2 ? Fmt.percent((q.price / buy - 1) * 100) : money(v), v, "Since purchase")
-        default:
-            return (Fmt.percent(q.changePercent), q.change, "Today")
-        }
-    }
-
-    var body: some View {
-        HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 4) {
-                    if item.pinned {
-                        Image(systemName: "pin.fill").font(.system(size: 9)).foregroundStyle(.primary)
-                    }
-                    Text(item.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                    if store.alerts.contains(where: { $0.symbol == item.symbol && $0.active }) {
-                        Image(systemName: "bell.fill").font(.system(size: 8)).foregroundStyle(.primary)
-                    }
-                }
-                Text((showHolding ? "\(masked ? "••••" : Fmt.shares(store.position(item)?.shares ?? 0)) \(t("sh.")) · \(item.symbol)" : item.symbol)
-                     + (quote?.estimated == true ? " · ≈ " + t("estimated") : ""))
-                    .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
-                    .help(quote?.estimated == true ? t("Price entered by you, no live quote.") : "")
-            }
-            Spacer(minLength: 4)
-            if let hoverActions {
-                hoverActions
-            } else if let q = quote, q.closes.count > 2 {
-                Sparkline(values: q.closes, baseline: q.previousClose)
-                    .stroke(Color.trend(q.change), lineWidth: 1.2)
-                    .frame(width: 54, height: 22)
-            }
-            VStack(alignment: .trailing, spacing: 3) {
-                if let q = quote {
-                    let raw = showHolding ? q.price * (store.position(item)?.shares ?? 0) : q.price
-                    let converted = store.toDisplay(raw, q.currency)
-                    Text(masked ? "••••••" : converted.map { Fmt.price($0, store.displayCurrency) } ?? Fmt.price(raw, q.currency))
-                        .font(.system(size: 13, weight: .semibold)).monospacedDigit()
-                    let m = badge(q)
-                    Button {
-                        metric = (metric + 1) % (showHolding ? 4 : 2)
-                    } label: {
-                        Text(masked && metric > 0 ? "••••" : m.text)
-                            .font(.system(size: 11, weight: .semibold)).monospacedDigit()
-                            .foregroundStyle(.white)
-                            .frame(minWidth: 62, alignment: .trailing)
-                            .padding(.horizontal, 5).padding(.vertical, 2)
-                            .background(m.value.map(Color.trend) ?? Color.gray, in: RoundedRectangle(cornerRadius: 4))
-                    }
-                    .buttonStyle(.plain)
-                    .help(t(m.label) + " – " + t("Click to switch the value"))
-                } else if store.noQuote.contains(item.symbol) {
-                    Text(t("No quote"))
-                        .font(.system(size: 11)).foregroundStyle(.secondary)
-                        .help(t("Your data source has no quote for this listing."))
-                    Button(t("Enter price")) { store.manualEdit = item.symbol }
-                        .buttonStyle(.link).font(.system(size: 11))
-                } else {
-                    ProgressView().controlSize(.small)
-                }
-            }
-        }
-        .popover(isPresented: Binding(get: { store.manualEdit == item.symbol },
-                                      set: { if !$0 && store.manualEdit == item.symbol { store.manualEdit = nil } }),
-                 arrowEdge: .trailing) {
-            ManualQuoteEditor(item: item).environmentObject(store)
-        }
-    }
-}
-
-/// Kurs selbst eintragen, optional mit Referenz fortschreiben
-struct ManualQuoteEditor: View {
-    @EnvironmentObject var store: Store
-    let item: Item
-    @State private var priceText = ""
-    @State private var ref: String?
-    @State private var refName: String?
-    @State private var saving = false
-    @State private var searchText = ""
-    @State private var found: [SearchResult] = []
-    @State private var searchTask: Task<Void, Never>?
-    @State private var failed = false
-    private static let other = "\u{1}other"
-
-    private var currency: String { SymbolInfo.currency(item.symbol) }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(item.name).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-            Text(t("No live quote for this listing. Enter the current price, e.g. from your broker."))
-                .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                TextField(t("Price"), text: $priceText).textFieldStyle(.roundedBorder).frame(width: 110)
-                    .onSubmit(save)
-                Text(currency).foregroundStyle(.secondary)
-            }
-            Picker(t("Follows"), selection: $ref) {
-                ForEach(ManualQuote.refs, id: \.name) { r in Text(t(r.name)).tag(r.symbol) }
-                if let ref, ref != Self.other, !ManualQuote.refs.contains(where: { $0.symbol == ref }) {
-                    Text(refName ?? ref).tag(Optional(ref))
-                }
-                Divider()
-                Text(t("Other value…")).tag(Optional(Self.other))
-            }
-            .onChange(of: ref) { _, new in
-                failed = false
-                if ManualQuote.refs.contains(where: { $0.symbol == new }) { refName = nil }
-            }
-            if ref == Self.other {
-                TextField(t("Search stock, ETF, symbol or ISIN"), text: $searchText).textFieldStyle(.roundedBorder)
-                    .onChange(of: searchText) { _, q in search(q) }
-                ForEach(found.prefix(5)) { r in
-                    Button {
-                        ref = r.symbol; refName = r.name; searchText = ""; found = []
-                    } label: {
-                        HStack {
-                            Text(r.name).lineLimit(1)
-                            Spacer()
-                            Text(r.symbol).foregroundStyle(.secondary)
-                        }
-                        .font(.system(size: 11)).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            if failed {
-                Text(t("No quote for this reference. Please choose another one."))
-                    .font(.system(size: 11)).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
-            }
-            Text(t("The price then moves with the chosen reference until you change it."))
-                .font(.system(size: 10)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                if store.manualQuotes[item.symbol] != nil {
-                    Button(t("Remove"), role: .destructive) {
-                        store.removeManual(item.symbol); store.manualEdit = nil
-                    }
-                }
-                Spacer()
-                Button(t("Cancel")) { store.manualEdit = nil }
-                Button(t("Save"), action: save).keyboardShortcut(.defaultAction)
-                    .disabled(saving || (parseNumber(priceText) ?? 0) <= 0 || ref == Self.other)
-            }
-        }
-        .padding(14).frame(width: 290)
-        .onAppear {
-            if let m = store.manualQuotes[item.symbol] {
-                ref = m.ref; refName = m.refName
-                let now = store.quotes[item.symbol]?.price ?? m.price
-                priceText = Fmt.number(now)
-            } else {
-                ref = Store.suggestedRef(item.name)
-            }
-        }
-    }
-
-    private func save() {
-        guard let p = parseNumber(priceText), p > 0, !saving, ref != Self.other else { return }
-        saving = true
-        Task {
-            let ok = await store.setManual(item.symbol, price: p, ref: ref, refName: refName)
-            saving = false
-            if ok { store.manualEdit = nil } else { failed = true }
-        }
-    }
-
-    private func search(_ q: String) {
-        searchTask?.cancel()
-        let text = q.trimmingCharacters(in: .whitespaces)
-        guard text.count >= 2 else { found = []; return }
-        searchTask = Task {
-            try? await Task.sleep(for: .milliseconds(350))
-            guard !Task.isCancelled else { return }
-            let r = (try? await Market.search(text)) ?? []
-            if !Task.isCancelled { found = r.filter { $0.symbol != item.symbol } }
-        }
-    }
-}
-
-struct Sparkline: Shape {
-    let values: [Double]
-    let baseline: Double
-
-    func path(in rect: CGRect) -> Path {
-        let lo = min(values.min() ?? 0, baseline), hi = max(values.max() ?? 1, baseline)
-        let span = max(hi - lo, 0.0001)
-        var p = Path()
-        for (i, v) in values.enumerated() {
-            let pt = CGPoint(x: rect.width * CGFloat(i) / CGFloat(values.count - 1),
-                             y: rect.height * (1 - CGFloat((v - lo) / span)))
-            i == 0 ? p.move(to: pt) : p.addLine(to: pt)
-        }
-        return p
-    }
-}
-
-func parseNumber(_ s: String) -> Double? {
-    var t = s.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " ", with: "")
-    if t.contains(",") && t.contains(".") {
-        // 1.234,56 (de) oder 1,234.56 (en)
-        if t.lastIndex(of: ",")! > t.lastIndex(of: ".")! {
-            t = t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".")
-        } else {
-            t = t.replacingOccurrences(of: ",", with: "")
-        }
-    } else if t.contains(",") {
-        t = t.replacingOccurrences(of: ",", with: ".")
-    }
-    return Double(t)
-}

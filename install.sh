@@ -5,7 +5,7 @@
 #   NO_OPEN=1 zsh install.sh    -> do not start the app afterwards
 set -e
 cd "$(dirname "$0")"
-VERSION=1.7.0
+VERSION=1.7.1
 BUNDLE_ID=app.tickerbird.open
 fail() { echo "\n❌ $1" >&2; exit 1 }
 

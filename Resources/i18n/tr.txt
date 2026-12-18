@@ -234,6 +234,6 @@ Kapalı. Fiyatında bildirim almak için zile dokun.
 %@, %@ seviyesini geçtiğinde bildir.
 Kesin fiyat alarmı
 Veri: Yahoo Finance, kısmen gecikmeli
-
-
-
+Satır düğmeleri
+Bir satırın üzerine geldiğinizde hangi düğmelerin görüneceğini seçin. Tüm eylemler için satıra sağ tıklayın.
+Menü çubuğundan kaldır

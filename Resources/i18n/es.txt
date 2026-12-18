@@ -234,6 +234,6 @@ Avisarme cuando %@ se mueva ±%@ en un día.
 Avisarme cuando %@ cruce %@.
 Alerta de precio exacta
 Datos: Yahoo Finance, en parte con retraso
-
-
-
+Botones de la fila
+Elige qué botones aparecen al pasar el puntero sobre una fila. Haz clic derecho en una fila para ver todas las acciones.
+Quitar de la barra de menús

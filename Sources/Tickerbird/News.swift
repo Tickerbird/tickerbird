@@ -367,7 +367,7 @@ struct NewsView: View {
                     Circle().fill(Color.up).frame(width: 6, height: 6)
                     Text("Live")
                 }
-                .font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
+                .font(.caption.weight(.medium)).foregroundStyle(.secondary)
                 .help(t("Updates automatically"))
                 Spacer()
                 Button { Task { await news.refresh(store, force: true) } } label: {
@@ -391,9 +391,9 @@ struct NewsView: View {
                             .buttonStyle(.plain).foregroundStyle(.tertiary)
                     }
                 }
-                .font(.system(size: 12))
+                .font(.callout)
                 .padding(.horizontal, 8).padding(.vertical, 5)
-                .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 7))
+                .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 7))
                 Menu {
                     Picker("", selection: $sort) {
                         ForEach(NewsSort.allCases, id: \.self) { Text(t($0.rawValue)).tag($0) }
@@ -404,7 +404,7 @@ struct NewsView: View {
                         Text(t(sort.rawValue))
                         Image(systemName: "chevron.up.chevron.down").font(.system(size: 8, weight: .semibold))
                     }
-                    .font(.system(size: 11)).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(.secondary)
                 }
                 .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 .modifier(HoverBackground())
@@ -432,7 +432,7 @@ struct NewsView: View {
                         .padding(.top, 40)
                     }
                     Text(t("Headlines from Google News. Click opens the original source."))
-                        .font(.system(size: 10)).foregroundStyle(.tertiary).padding(.top, 16)
+                        .font(.caption).foregroundStyle(.tertiary).padding(.top, 16)
                 }
                 .padding(.vertical, 4)
             }
@@ -475,9 +475,9 @@ struct NewsView: View {
                     Button { onOpen(it.symbol, it.name) } label: {
                         HStack(spacing: 6) {
                             SymbolTag(symbol: it.symbol)
-                            Text(it.name).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                            Text(it.name).font(.body.weight(.semibold)).lineLimit(1)
                             if let q = store.quotes[it.symbol] {
-                                Text(Fmt.percent(q.changePercent)).font(.system(size: 11, weight: .medium)).monospacedDigit()
+                                Text(Fmt.percent(q.changePercent)).font(.subheadline.weight(.medium)).monospacedDigit()
                                     .foregroundStyle(Color.trend(q.changePercent))
                             }
                         }
@@ -485,14 +485,14 @@ struct NewsView: View {
                     }
                     .buttonStyle(.plain)
                 } else {
-                    Text(key.isEmpty ? t("Market") : key).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                    Text(key.isEmpty ? t("Market") : key).font(.body.weight(.semibold)).lineLimit(1)
                 }
                 Spacer()
                 if list.count > 3 {
                     Button(t(open ? "Less" : "More")) {
                         if open { expanded.remove(key) } else { expanded.insert(key) }
                     }
-                    .buttonStyle(HoverButtonStyle()).font(.system(size: 11)).foregroundStyle(.secondary)
+                    .buttonStyle(HoverButtonStyle()).font(.subheadline).foregroundStyle(.secondary)
                 }
             }
             .padding(.horizontal, 8).padding(.bottom, 2)
@@ -507,9 +507,9 @@ struct NewsView: View {
 struct SymbolTag: View {
     let symbol: String
     var body: some View {
-        Text(symbol).font(.system(size: 10, weight: .bold)).monospaced()
+        Text(symbol).font(.caption.weight(.bold)).monospaced()
             .padding(.horizontal, 5).padding(.vertical, 2)
-            .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 4))
+            .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 4))
     }
 }
 
@@ -527,7 +527,7 @@ struct NewsRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     if fresh { Circle().fill(Color.accentColor).frame(width: 7, height: 7) }
-                    Text(item.title).font(.system(size: 13)).lineLimit(3).multilineTextAlignment(.leading)
+                    Text(item.title).font(.body).lineLimit(3).multilineTextAlignment(.leading)
                         .foregroundStyle(.primary)
                 }
                 HStack(spacing: 5) {
@@ -536,7 +536,7 @@ struct NewsRow: View {
                     Text("·")
                     Text(item.date, format: .relative(presentation: .numeric, unitsStyle: .abbreviated).locale(L.locale))
                 }
-                .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+                .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
             }
             .padding(.vertical, 6).padding(.horizontal, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -558,16 +558,16 @@ struct NewsSection: View {
     var body: some View {
         Section2(title: t("News"), trailing: AnyView(HStack(spacing: 2) {
             if (list?.count ?? 0) > 4 {
-                Button(t(more ? "Less" : "More")) { more.toggle() }.font(.system(size: 12))
+                Button(t(more ? "Less" : "More")) { more.toggle() }.font(.callout)
             }
             Button {
                 Task { loading = true; list = await NewsStore.shared.news(for: ref, force: true); loading = false }
-            } label: { Image(systemName: "arrow.clockwise").font(.system(size: 11)) }
+            } label: { Image(systemName: "arrow.clockwise").font(.subheadline) }
             .help(t("Refresh")).disabled(loading)
         }.buttonStyle(HoverButtonStyle()).foregroundStyle(.secondary))) {
             if let list {
                 if list.isEmpty {
-                    Text(t("No news found.")).font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text(t("No news found.")).font(.callout).foregroundStyle(.secondary)
                 } else {
                     VStack(alignment: .leading, spacing: 0) {
                         ForEach(list.prefix(more ? 12 : 4)) { NewsRow(item: $0) }

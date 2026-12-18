@@ -234,6 +234,6 @@ Avisar-me quando %@ variar ±%@ num dia.
 Avisar-me quando %@ cruzar %@.
 Alerta de preço exato
 Dados: Yahoo Finance, em parte com atraso
-
-
-
+Botões da linha
+Escolha quais botões aparecem ao apontar para uma linha. Clique com o botão direito numa linha para todas as ações.
+Remover da barra de menus

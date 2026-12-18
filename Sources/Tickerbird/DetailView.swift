@@ -106,7 +106,7 @@ struct DetailView: View {
                 Text(displayName).font(.system(size: 20, weight: .bold)).lineLimit(2)
                 Text([ref.symbol, history?.meta["fullExchangeName"] as? String, currency, instrumentType]
                     .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
-                    .font(.system(size: 12)).foregroundStyle(.secondary)
+                    .font(.callout).foregroundStyle(.secondary)
             }
             Spacer()
             HStack(spacing: 2) {
@@ -136,7 +136,7 @@ struct DetailView: View {
                     .keyboardShortcut(.cancelAction)
             }
             .buttonStyle(HoverButtonStyle())
-            .font(.system(size: 13))
+            .font(.body)
         }
     }
 
@@ -173,9 +173,9 @@ struct DetailView: View {
             Circle().fill(color).frame(width: 6, height: 6)
             Text(text)
         }
-        .font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
+        .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
         .padding(.horizontal, 8).padding(.vertical, 3)
-        .background(Capsule().fill(Color.primary.opacity(0.07)))
+        .background(Capsule().fill(Color(nsColor: .secondarySystemFill)))
     }
 
     private var priceBlock: some View {
@@ -199,10 +199,10 @@ struct DetailView: View {
                 if shown == nil, let time = quote?.time {
                     Text("· " + t("as of") + " " + time.formatted(Calendar.current.isDateInToday(time)
                         ? .dateTime.hour().minute() : .dateTime.day().month().hour().minute()))
-                        .foregroundStyle(.tertiary).font(.system(size: 11))
+                        .foregroundStyle(.tertiary).font(.subheadline)
                 }
             }
-            .font(.system(size: 13, weight: .medium)).monospacedDigit()
+            .font(.body.weight(.medium)).monospacedDigit()
             if let ext = extPrice, let q = quote, (q.state == .pre || q.state == .post), abs(ext - q.price) > 1e-6 {
                 let d = (ext / q.price - 1) * 100
                 HStack(spacing: 6) {
@@ -210,12 +210,12 @@ struct DetailView: View {
                     Text(Fmt.price(ext, currency)).fontWeight(.medium)
                     Text(Fmt.percent(d)).foregroundStyle(Color.trend(d))
                 }
-                .font(.system(size: 12)).monospacedDigit()
+                .font(.callout).monospacedDigit()
             }
             if let conv = quote.flatMap({ store.toDisplay($0.price, $0.currency) }), currency != store.displayCurrency,
                !["INDEX", "CURRENCY"].contains(quote?.type ?? "") {
                 Text("≈ \(Fmt.price(conv, store.displayCurrency))")
-                    .font(.system(size: 11)).foregroundStyle(.tertiary).monospacedDigit()
+                    .font(.subheadline).foregroundStyle(.tertiary).monospacedDigit()
             }
         }
     }
@@ -283,7 +283,7 @@ struct DetailView: View {
                 .chartXAxis(.hidden)
                 .chartYAxis {
                     AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in
-                        AxisGridLine().foregroundStyle(Color.primary.opacity(0.08))
+                        AxisGridLine().foregroundStyle(Color(nsColor: .secondarySystemFill))
                         AxisValueLabel().foregroundStyle(.secondary)
                     }
                 }
@@ -300,7 +300,7 @@ struct DetailView: View {
                 HStack {
                     Text(dateLabel(first.date)); Spacer(); Text(dateLabel(last.date))
                 }
-                .font(.system(size: 10)).foregroundStyle(.tertiary)
+                .font(.caption).foregroundStyle(.tertiary)
                 .offset(y: 16)
             }
         }
@@ -402,7 +402,7 @@ struct DetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             if store.portfolios.count > 1 {
                 HStack {
-                    Text(t("Portfolio")).font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text(t("Portfolio")).font(.callout).foregroundStyle(.secondary)
                     Spacer()
                     Picker("", selection: $editPortfolio) {
                         ForEach(store.portfolios) { Text($0.name).tag($0.id) }
@@ -431,7 +431,7 @@ struct DetailView: View {
                       prompt: Fmt.number(1000, digits: 0) + " " + amountCurrency)
                 if let q = quote {
                     Text(t("Shares are calculated from the current price") + " (\(Fmt.price(q.price, q.currency)))")
-                        .font(.system(size: 10)).foregroundStyle(.tertiary)
+                        .font(.caption).foregroundStyle(.tertiary)
                 }
             } else {
                 field(t("Shares"), text: $sharesText, prompt: Fmt.number(10.5, digits: 1))
@@ -462,11 +462,11 @@ struct DetailView: View {
 
     private func field(_ label: String, text: Binding<String>, prompt: String = "") -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(label).font(.system(size: 10)).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(.secondary)
             TextField("", text: text, prompt: Text(prompt).foregroundStyle(.tertiary))
                 .textFieldStyle(.plain).monospacedDigit()
                 .padding(.horizontal, 8).padding(.vertical, 5)
-                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 6))
+                .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 6))
                 .onSubmit { Task { await saveEdit() } }
         }
     }
@@ -476,7 +476,7 @@ struct DetailView: View {
         return Section2(title: t("My position") + (store.portfolios.count > 1 ? " · " + store.activePortfolioName : ""),
                         trailing: editing ? nil : AnyView(
             Button(pos != nil ? t("Edit") : t("Add")) { beginEdit() }
-                .buttonStyle(.link).font(.system(size: 12))
+                .buttonStyle(.link).font(.callout)
         )) {
             if editing {
                 positionEditor
@@ -484,7 +484,7 @@ struct DetailView: View {
                 positionStats(p, q)
             } else {
                 Text(t("You don't hold this yet. Use “Add” to enter shares or an amount."))
-                    .font(.system(size: 12)).foregroundStyle(.secondary)
+                    .font(.callout).foregroundStyle(.secondary)
             }
         }
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.accentColor, lineWidth: 2).opacity(highlight ? 1 : 0))
@@ -528,7 +528,7 @@ struct DetailView: View {
                 Text(h("\(dispSigned(gain))  \(Fmt.percent((q.price / b - 1) * 100))"))
                     .fontWeight(.semibold).foregroundStyle(Color.trend(gain)).monospacedDigit()
             }
-            .font(.system(size: 13))
+            .font(.body)
             .padding(.top, 4)
         }
     }
@@ -542,20 +542,20 @@ struct DetailView: View {
             .toggleStyle(.switch).controlSize(.mini).labelsHidden()
         return Section2(title: t("Price alert"), trailing: AnyView(toggle)) {
             Text(on ? defaultAlertText : t("Off. Tap the bell to get a notification at your price."))
-                .font(.system(size: 12)).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(.secondary)
             if on || !list.isEmpty {
             ForEach(list) { a in
                 HStack {
                     Image(systemName: a.active ? "bell.fill" : "bell.slash")
-                        .foregroundStyle(a.active ? .primary : .secondary).font(.system(size: 11))
-                    Text(alertDescription(a)).font(.system(size: 12)).strikethrough(!a.active)
-                    if !a.active { Text(t("triggered")).font(.system(size: 10)).foregroundStyle(.tertiary) }
+                        .foregroundStyle(a.active ? .primary : .secondary).font(.subheadline)
+                    Text(alertDescription(a)).font(.callout).strikethrough(!a.active)
+                    if !a.active { Text(t("triggered")).font(.caption).foregroundStyle(.tertiary) }
                     Spacer()
-                    Button { store.removeAlert(a.id) } label: { Image(systemName: "trash").font(.system(size: 11)) }
+                    Button { store.removeAlert(a.id) } label: { Image(systemName: "trash").font(.subheadline) }
                         .buttonStyle(HoverButtonStyle()).foregroundStyle(.secondary)
                 }
             }
-            Text(t("Exact price alert")).font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary).padding(.top, 2)
+            Text(t("Exact price alert")).font(.subheadline.weight(.medium)).foregroundStyle(.secondary).padding(.top, 2)
             HStack(spacing: 6) {
                 Picker("", selection: $alertKind) {
                     Text(t("Price above")).tag(PriceAlert.Kind.above)
@@ -566,14 +566,14 @@ struct DetailView: View {
                 TextField(alertKind == .move ? "5" : (quote.map { Fmt.number($0.price) } ?? ""), text: $alertText)
                     .textFieldStyle(.plain).monospacedDigit()
                     .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 6))
+                    .background(Color(nsColor: .secondarySystemFill), in: RoundedRectangle(cornerRadius: 6))
                     .onSubmit(addAlert)
                 Button(t("Add"), action: addAlert)
                     .controlSize(.small)
                     .disabled(parseNumber(alertText) == nil)
             }
             Text(t("You'll get a notification once when the alert triggers."))
-                .font(.system(size: 10)).foregroundStyle(.tertiary)
+                .font(.caption).foregroundStyle(.tertiary)
             }
         }
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.accentColor, lineWidth: 2).opacity(alertHighlight ? 1 : 0))
@@ -629,7 +629,7 @@ struct DetailView: View {
             if longHistory.isEmpty {
                 if extrasDone {
                     Text(t(longError?.message ?? "No data available."))
-                        .font(.system(size: 12)).foregroundStyle(.secondary)
+                        .font(.callout).foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     ProgressView().controlSize(.small)
@@ -639,13 +639,13 @@ struct DetailView: View {
                     ForEach(periods, id: \.0) { label, start in
                         let perf = performance(since: start, last: last)
                         VStack(spacing: 3) {
-                            Text(label).font(.system(size: 10)).foregroundStyle(.secondary)
+                            Text(label).font(.caption).foregroundStyle(.secondary)
                             Text(perf.map { Fmt.percent($0) } ?? "–")
-                                .font(.system(size: 13, weight: .semibold)).monospacedDigit()
+                                .font(.body.weight(.semibold)).monospacedDigit()
                                 .foregroundStyle(perf.map { Color.trend($0) } ?? .secondary)
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 8)
-                        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 7))
+                        .background(Color(nsColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 7))
                     }
                 }
             }
@@ -656,7 +656,7 @@ struct DetailView: View {
         Button(t(flag.wrappedValue ? "Less" : "More")) {
             withAnimation(.easeInOut(duration: 0.2)) { flag.wrappedValue.toggle() }
         }
-        .buttonStyle(.link).font(.system(size: 12))
+        .buttonStyle(.link).font(.callout)
     }
 
     /// Rendite vom letzten Schlusskurs vor `start` bis heute
@@ -720,7 +720,7 @@ struct DetailView: View {
             if main.isEmpty && more.isEmpty {
                 if extrasDone {
                     Text(t("No data available."))
-                        .font(.system(size: 12)).foregroundStyle(.secondary)
+                        .font(.callout).foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     ProgressView().controlSize(.small)
@@ -739,9 +739,9 @@ struct DetailView: View {
                 let tags = [profile?["sector"] as? String, profile?["industry"] as? String,
                             profile?["country"] as? String].compactMap { $0 }
                 if !tags.isEmpty {
-                    Text(tags.joined(separator: " · ")).font(.system(size: 12, weight: .medium))
+                    Text(tags.joined(separator: " · ")).font(.callout.weight(.medium))
                 }
-                Text(text).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(8)
+                Text(text).font(.callout).foregroundStyle(.secondary).lineLimit(8)
                     .textSelection(.enabled)
             }
         }
@@ -758,7 +758,7 @@ struct Section2<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(title).font(.system(size: 15, weight: .semibold))
+                Text(title).font(.title3.weight(.semibold))
                 Spacer()
                 trailing
             }
@@ -766,7 +766,7 @@ struct Section2<Content: View>: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
+        .background(Color(nsColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
     }
 }
 
@@ -781,7 +781,7 @@ struct StatGrid: View {
                     Spacer()
                     Text(s.value).fontWeight(.medium).monospacedDigit().lineLimit(1)
                 }
-                .font(.system(size: 12))
+                .font(.callout)
             }
         }
     }

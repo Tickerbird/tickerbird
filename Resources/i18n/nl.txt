@@ -234,6 +234,6 @@ Meld het als %@ op een dag ±%@ beweegt.
 Meld het als %@ %@ passeert.
 Exacte koersmelding
 Gegevens: Yahoo Finance, deels vertraagd
-
-
-
+Knoppen in rij
+Kies welke knoppen verschijnen als je naar een rij wijst. Klik met de rechtermuisknop op een rij voor alle acties.
+Verwijder uit menubalk

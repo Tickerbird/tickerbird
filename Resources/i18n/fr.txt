@@ -234,6 +234,6 @@ M’avertir quand %@ bouge de ±%@ en un jour.
 M’avertir quand %@ franchit %@.
 Alerte de cours précise
 Données : Yahoo Finance, en partie différées
-
-
-
+Boutons de ligne
+Choisissez les boutons qui apparaissent lorsque vous survolez une ligne. Clic droit sur une ligne pour toutes les actions.
+Retirer de la barre des menus

@@ -40,10 +40,12 @@ Tickerbird sits in your Mac's menu bar and shows your markets with one click, wi
 Open the **Terminal** app, paste this line and press Return:
 
 ```bash
-git clone https://github.com/Tickerbird/tickerbird.git && cd tickerbird && ./install.sh
+[ -d ~/tickerbird ] || git clone https://github.com/Tickerbird/tickerbird.git ~/tickerbird; cd ~/tickerbird && git pull -q && ./install.sh
 ```
 
 That is all. The script builds the app on your Mac, puts it in your Applications folder and starts it. The first build takes a few minutes.
+
+**To update later, paste the same line again.** It downloads the newest version and rebuilds the app. Your data stays.
 
 - **You need:** macOS 14 (Sonoma) or newer, Apple Silicon or Intel. No Xcode, no Apple developer account.
 - **If macOS asks to install the "Command Line Tools":** click *Install*, wait until it is finished, then paste the line again. They are free and come from Apple.
@@ -82,7 +84,7 @@ Paste this into your coding assistant:
 
 | | |
 |---|---|
-| **Update** | `cd tickerbird && git pull && ./install.sh` (your data stays) |
+| **Update** | Paste the install line again (your data stays) |
 | **Back up or move to another Mac** | Settings → Backup → Export |
 | **Stop opening at login** | Settings → General (it is on by default) |
 | **Remove** | Quit Tickerbird and move it to the Trash. To delete your data too: `defaults delete app.tickerbird.open` |
