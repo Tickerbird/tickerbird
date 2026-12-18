@@ -234,3 +234,6 @@ Notify me when %@ moves ±%@ in a day.
 Notify me when %@ crosses %@.
 Exact price alert
 Data: Yahoo Finance, partly delayed
+Row buttons
+Choose which buttons appear when you point at a row. Right-click a row for all actions.
+Remove from menu bar

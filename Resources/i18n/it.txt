@@ -234,3 +234,6 @@ Avvisami quando %@ si muove di ±%@ in un giorno.
 Avvisami quando %@ supera %@.
 Avviso di prezzo esatto
 Dati: Yahoo Finance, in parte ritardati
+
+
+

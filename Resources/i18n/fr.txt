@@ -234,3 +234,6 @@ M’avertir quand %@ bouge de ±%@ en un jour.
 M’avertir quand %@ franchit %@.
 Alerte de cours précise
 Données : Yahoo Finance, en partie différées
+
+
+

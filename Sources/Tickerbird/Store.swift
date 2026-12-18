@@ -637,12 +637,17 @@ final class Store: ObservableObject {
         var bar: [Item]
         var portfolios: [Portfolio]
         var alerts: [PriceAlert]
+        // optional: older backups do not have these fields
+        var hidden: [String]?
+        var manualQuotes: [String: ManualQuote]?
+        var menuBar: [String]?
     }
 
     func exportData() -> Data? {
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
-        return try? enc.encode(Backup(items: items, bar: indices, portfolios: portfolios, alerts: alerts))
+        return try? enc.encode(Backup(items: items, bar: indices, portfolios: portfolios, alerts: alerts,
+                                       hidden: Array(hidden), manualQuotes: manualQuotes, menuBar: menuBarSymbols))
     }
 
     func importData(_ data: Data) -> Bool {
@@ -651,6 +656,9 @@ final class Store: ObservableObject {
         indices = b.bar
         portfolios = b.portfolios.isEmpty ? [Portfolio(id: Self.mainPortfolio, name: "Main")] : b.portfolios
         alerts = b.alerts
+        if let h = b.hidden { hidden = Set(h) }
+        if let m = b.manualQuotes { manualQuotes = m }
+        if let m = b.menuBar { menuBarSymbols = m }
         activePortfolio = Self.allPortfolios
         Task { await refresh() }
         return true

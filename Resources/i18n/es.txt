@@ -234,3 +234,6 @@ Avisarme cuando %@ se mueva ±%@ en un día.
 Avisarme cuando %@ cruce %@.
 Alerta de precio exacta
 Datos: Yahoo Finance, en parte con retraso
+
+
+

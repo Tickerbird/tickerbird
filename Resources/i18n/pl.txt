@@ -234,3 +234,6 @@ Powiadom mnie, gdy %@ zmieni się o ±%@ w ciągu dnia.
 Powiadom mnie, gdy %@ przekroczy %@.
 Dokładny alert cenowy
 Dane: Yahoo Finance, częściowo opóźnione
+
+
+

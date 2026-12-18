@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage("quitHintOff") private var quitHintOff = false
     @AppStorage("hideTotal") private var hideTotal = false
     @AppStorage("showMetric") private var showMetric = false
+    @AppStorage(RowButton.key) private var hiddenRowButtons = ""
     @State private var menuPicker = false
     @State private var sources = NewsSources.enabled
     @State private var moreCountries = false
@@ -125,6 +126,21 @@ struct SettingsView: View {
                         Toggle("", isOn: $showMetric).toggleStyle(.switch).labelsHidden().controlSize(.small)
                     }
                     Text(t("Choose between Today % / Today and Since purchase next to the portfolio value."))
+                        .font(.system(size: 11)).foregroundStyle(.secondary)
+                }
+
+                Section2(title: t("Row buttons")) {
+                    ForEach(RowButton.allCases, id: \.self) { b in
+                        row(b.label) {
+                            Toggle("", isOn: Binding(get: { !hiddenRowButtons.split(separator: ",").contains(Substring(b.rawValue)) }, set: { on in
+                                var off = Set(hiddenRowButtons.split(separator: ",").map(String.init))
+                                if on { off.remove(b.rawValue) } else { off.insert(b.rawValue) }
+                                hiddenRowButtons = off.sorted().joined(separator: ",")
+                            }))
+                            .toggleStyle(.switch).labelsHidden().controlSize(.small)
+                        }
+                    }
+                    Text(t("Choose which buttons appear when you point at a row. Right-click a row for all actions."))
                         .font(.system(size: 11)).foregroundStyle(.secondary)
                 }
 

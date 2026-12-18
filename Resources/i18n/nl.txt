@@ -234,3 +234,6 @@ Meld het als %@ op een dag ±%@ beweegt.
 Meld het als %@ %@ passeert.
 Exacte koersmelding
 Gegevens: Yahoo Finance, deels vertraagd
+
+
+

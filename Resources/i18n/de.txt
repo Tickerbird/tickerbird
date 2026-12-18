@@ -234,3 +234,6 @@ Benachrichtige mich, wenn %@ sich an einem Tag um ±%@ bewegt.
 Benachrichtige mich, wenn %@ %@ kreuzt.
 Genauer Preisalarm
 Daten: Yahoo Finance, teils verzögert
+Knöpfe in der Zeile
+Wähle, welche Knöpfe erscheinen, wenn du mit der Maus auf eine Zeile zeigst. Rechtsklick auf eine Zeile zeigt alle Aktionen.
+Aus der Menüleiste entfernen

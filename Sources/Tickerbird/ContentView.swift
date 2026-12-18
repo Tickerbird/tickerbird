@@ -31,6 +31,7 @@ struct ContentView: View {
     @AppStorage("showIndices") private var showIndices = true
     @AppStorage("rowMetric") private var rowMetric = 0
     @AppStorage("hideTotal") private var hideTotal = false
+    @AppStorage(RowButton.key) private var hiddenRowButtons = ""   // observe only: redraw the buttons
     @AppStorage("showMetric") private var showMetric = false   // Kennzahl-Auswahl neben dem Depotwert (Einstellungen)
     @AppStorage("starterDone") private var starterDone = false
     @AppStorage("introDone") private var introDone = false
@@ -91,14 +92,14 @@ struct ContentView: View {
                 let size = bigSize
                 HStack(spacing: 0) {
                     sideContent.frame(width: size.width - listW - 1, height: size.height)
-                    Divider().opacity(0.5)
+                    splitter
                     mainPanel.frame(width: listW)
                 }
                 .frame(width: size.width, height: size.height)
             } else {
                 HStack(spacing: 0) {
                     sideContent.frame(width: sideW)
-                    Divider().opacity(0.5)
+                    splitter
                     mainPanel.frame(width: listW)
                 }
                 // Nur die Breite ändert sich: der sichtbare Ausschnitt wächst ruhig nach links
@@ -206,6 +207,30 @@ struct ContentView: View {
         if sideOpen { sideWidth = min(max(start.s + d.width, 380), 1000) }
         else { listWidth = min(max(start.l + d.width, 340), 560) }
         AnchorView.resize(to: compactSize)
+    }
+
+    /// Middle divider: drag to move the border, the window width stays the same
+    private var splitter: some View {
+        Divider().opacity(0.5)
+            .overlay {
+                Color.clear.frame(width: 9).contentShape(Rectangle())
+                    .onHover { $0 ? NSCursor.resizeLeftRight.push() : NSCursor.pop() }
+                    .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .global)
+                        .onChanged { g in
+                            let start = resizeStart ?? (panelHeight, listWidth, sideWidth)
+                            resizeStart = start
+                            listWidth = Self.splitList(start.l, start.s, dx: Double(g.translation.width), keepTotal: !fullWindow)
+                            if !fullWindow { sideWidth = start.l + start.s - listWidth }
+                        }
+                        .onEnded { _ in resizeStart = nil })
+            }
+    }
+
+    /// New list width after dragging by dx (> 0 = right). keepTotal: the sidebar takes the rest (380…1000).
+    static func splitList(_ l: Double, _ s: Double, dx: Double, keepTotal: Bool) -> Double {
+        var lo = 340.0, hi = 560.0
+        if keepTotal { lo = max(lo, l + s - 1000); hi = min(hi, l + s - 380) }
+        return lo <= hi ? min(max(l - dx, lo), hi) : l
     }
 
     private func toggleNews() {
@@ -603,6 +628,9 @@ struct ContentView: View {
                 Button(t("Details")) { open(item.symbol, item.name) }
                 Button(t(item.held ? "Edit position" : "Add to portfolio")) { open(item.symbol, item.name, edit: true) }
                 Button(t(item.pinned ? "Unpin" : "Pin")) { store.togglePin(item) }
+                Button(t(store.menuBarSymbols.contains(item.symbol) ? "Remove from menu bar" : "Show in menu bar")) {
+                    store.toggleMenuBar(item.symbol)
+                }
                 Button(t("Open in Stocks")) { Links.openStocks(item.symbol) }
                 Divider()
                 Button(t("Remove"), role: .destructive) {
@@ -624,15 +652,20 @@ struct ContentView: View {
             if store.quotes[item.symbol]?.estimated == true {
                 IconButton(system: "pencil", tint: .secondary, help: t("Edit price")) { store.manualEdit = item.symbol }
             }
-            IconButton(system: item.favorite ? "heart.fill" : "heart", tint: item.favorite ? .primary : .secondary,
+            if RowButton.fav.on { IconButton(system: item.favorite ? "heart.fill" : "heart", tint: item.favorite ? .primary : .secondary,
                        help: t(item.favorite ? "Remove from favorites" : "Add to favorites")) {
                 var it = item
                 it.favorite.toggle()
                 store.update(it)
+            } }
+            if RowButton.pin.on { IconButton(system: item.pinned ? "pin.fill" : "pin", tint: item.pinned ? .primary : .secondary,
+                       help: t(item.pinned ? "Unpin" : "Pin")) { store.togglePin(item) } }
+            if RowButton.bar.on {
+                let shown = store.menuBarSymbols.contains(item.symbol)
+                IconButton(system: "menubar.rectangle", tint: shown ? .accentColor : .secondary,
+                           help: t(shown ? "Remove from menu bar" : "Show in menu bar")) { store.toggleMenuBar(item.symbol) }
             }
-            IconButton(system: item.pinned ? "pin.fill" : "pin", tint: item.pinned ? .primary : .secondary,
-                       help: t(item.pinned ? "Unpin" : "Pin")) { store.togglePin(item) }
-            IconButton(system: store.hasAlert(item.symbol) ? "bell.fill" : "bell",
+            if RowButton.alert.on { IconButton(system: store.hasAlert(item.symbol) ? "bell.fill" : "bell",
                        tint: store.hasAlert(item.symbol) ? .primary : .secondary,
                        help: t("Price alert")) {
                 let wasOn = store.hasAlert(item.symbol)
@@ -640,9 +673,9 @@ struct ContentView: View {
                 if wasOn { return }   // zweiter Klick schaltet nur aus
                 open(item.symbol, item.name, edit: true)   // edit: true, damit ein offenes Detail nicht zugeht
                 alertFocus = item.symbol
-            }
-            if tab == .portfolio { eyeButton(item) }
-            if tab == .favorites {
+            } }
+            if tab == .portfolio && RowButton.eye.on { eyeButton(item) }
+            if tab == .favorites && RowButton.add.on {
                 IconButton(system: item.held ? "briefcase.fill" : "plus.circle",
                            tint: item.held ? .accentColor : .secondary,
                            help: t(item.held ? "Edit position" : "Add to portfolio")) {
@@ -993,6 +1026,23 @@ struct InsertLine: View {
         }
         .allowsHitTesting(false)
     }
+}
+
+/// Buttons shown when hovering a row; each can be turned off in Settings
+enum RowButton: String, CaseIterable {
+    case fav, pin, bar, alert, eye, add
+    static let key = "hiddenRowButtons"   // turned-off buttons, comma-separated
+    var label: String {
+        switch self {
+        case .fav: t("Favorites")
+        case .pin: t("Pin")
+        case .bar: t("Show in menu bar")
+        case .alert: t("Price alert")
+        case .eye: t("Hide from portfolio")
+        case .add: t("Add to portfolio")
+        }
+    }
+    var on: Bool { !(UserDefaults.standard.string(forKey: Self.key) ?? "").split(separator: ",").contains(Substring(rawValue)) }
 }
 
 struct IconButton: View {

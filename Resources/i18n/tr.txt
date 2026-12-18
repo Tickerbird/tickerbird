@@ -234,3 +234,6 @@ Kapalı. Fiyatında bildirim almak için zile dokun.
 %@, %@ seviyesini geçtiğinde bildir.
 Kesin fiyat alarmı
 Veri: Yahoo Finance, kısmen gecikmeli
+
+
+
