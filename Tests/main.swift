@@ -23,5 +23,8 @@ let now = Date(), old = now.addingTimeInterval(-3 * 3600)
 check(firstSeen([N(t: "A", d: now)], \.t, \.d, seen: &seen).isEmpty, "first load reports nothing")
 check(firstSeen([N(t: "a", d: now), N(t: "B", d: now), N(t: "C", d: old)], \.t, \.d, seen: &seen).map(\.t) == ["B"], "only new, recent headlines")
 check(firstSeen([N(t: "B", d: now)], \.t, \.d, seen: &seen).isEmpty, "nothing twice")
+check(edgeSpeed(200, 0, 400) == 0, "middle does not scroll")
+check(edgeSpeed(18, 0, 400) == -450 && edgeSpeed(-50, 0, 400) == -900, "top edge scrolls up, capped")
+check(edgeSpeed(400, 0, 400) == 900 && edgeSpeed(5, 0, 0) == 0, "bottom edge scrolls down, empty list does not")
 print(failed == 0 ? "All checks passed" : "\(failed) check(s) failed")
 if failed > 0 { exit(1) }

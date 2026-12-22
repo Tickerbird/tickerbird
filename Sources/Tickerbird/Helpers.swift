@@ -44,3 +44,12 @@ func firstSeen<T>(_ list: [T], _ title: KeyPath<T, String>, _ date: KeyPath<T, D
     seen = known
     return first ? [] : new
 }
+
+/// Speed (points per second) when dragging near an edge: negative = to the start, positive = to the end, 0 = not at an edge
+func edgeSpeed(_ p: Double, _ lo: Double, _ hi: Double) -> Double {
+    let zone = min(36, (hi - lo) / 4)
+    guard zone > 0 else { return 0 }
+    if p < lo + zone { return -900 * min(1, (lo + zone - p) / zone) }
+    if p > hi - zone { return 900 * min(1, (p - hi + zone) / zone) }
+    return 0
+}

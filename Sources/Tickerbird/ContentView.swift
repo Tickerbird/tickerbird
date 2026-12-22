@@ -45,6 +45,8 @@ struct ContentView: View {
     @State private var sideOpen = false
     @State private var listDrag: DragState?
     @State private var tileDrag: DragState?
+    @State private var listScroll = DragScroller(horizontal: false)
+    @State private var tileScroll = DragScroller(horizontal: true)
     @State private var hovered: String?
     @State private var barFilter: BarKind?
     @State private var confirmDelete = false
@@ -556,6 +558,7 @@ struct ContentView: View {
                             row(item, idx: idx, shown: shown)
                         }
                     }
+                    .background(DragScrollProbe(scroller: listScroll))
                 }
             }
         }
@@ -609,10 +612,13 @@ struct ContentView: View {
             .gesture(
                 DragGesture(minimumDistance: 4)
                     .onChanged { v in
-                        let k = insertion(for: idx, delta: v.translation.height, step: rowHeight, count: shown.count)
-                        listDrag = DragState(symbol: item.symbol, start: idx, offset: v.translation.height, insertion: k)
+                        listScroll.drag(v.translation) { d in
+                            let k = insertion(for: idx, delta: d, step: rowHeight, count: shown.count)
+                            listDrag = DragState(symbol: item.symbol, start: idx, offset: d, insertion: k)
+                        }
                     }
                     .onEnded { _ in
+                        listScroll.stop()
                         if let d = listDrag {
                             withAnimation(.easeInOut(duration: 0.18)) {
                                 store.moveItem(d.symbol, toInsertion: d.insertion, in: shown)
@@ -879,6 +885,7 @@ struct ContentView: View {
                     .help(t("Add an index or value to the bar"))
                 }
                 .padding(.vertical, 2).padding(.horizontal, 3)
+                .background(DragScrollProbe(scroller: tileScroll))
             }
             .scrollIndicators(.never)
         }
@@ -931,10 +938,13 @@ struct ContentView: View {
         .gesture(
             DragGesture(minimumDistance: 4)
                 .onChanged { v in
-                    let k = insertion(for: i, delta: v.translation.width, step: tileWidth + tileSpacing, count: count)
-                    tileDrag = DragState(symbol: sym, start: i, offset: v.translation.width, insertion: k)
+                    tileScroll.drag(v.translation) { d in
+                        let k = insertion(for: i, delta: d, step: tileWidth + tileSpacing, count: count)
+                        tileDrag = DragState(symbol: sym, start: i, offset: d, insertion: k)
+                    }
                 }
                 .onEnded { _ in
+                    tileScroll.stop()
                     if let d = tileDrag {
                         withAnimation(.easeInOut(duration: 0.18)) {
                             store.moveIndex(d.symbol, toInsertion: d.insertion, in: shown)
