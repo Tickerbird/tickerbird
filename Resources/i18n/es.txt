@@ -207,7 +207,7 @@ Otros
 Actualizar
 No se pudieron cargar las noticias.
 No se encontraron noticias.
-Titulares de Google News. Al hacer clic se abre la fuente original.
+Titulares directamente de las fuentes y de Google News. Al hacer clic se abre la fuente original.
 Tamaño de ventana
 Restablecer
 Arrastra la esquina inferior izquierda para cambiar el tamaño. Tickerbird lo recuerda.
@@ -220,7 +220,7 @@ Por fuente
 Buscar noticias
 Ordenar
 Fuentes de noticias
-Los titulares de tus valores en el panel lateral y en los detalles provienen de estas fuentes (vía Google News).
+Los titulares de tus valores en el panel lateral y en los detalles provienen de estas fuentes (directamente o vía Google News).
 Más países
 Menos países
 Ninguna fuente seleccionada: titulares de todas las fuentes.
@@ -237,3 +237,8 @@ Datos: Yahoo Finance, en parte con retraso
 Botones de la fila
 Elige qué botones aparecen al pasar el puntero sobre una fila. Haz clic derecho en una fila para ver todas las acciones.
 Quitar de la barra de menús
+Avisarme de nuevos titulares
+Busca nuevos titulares sobre tus valores cada 10 minutos, incluso con la ventana cerrada.
+Las notificaciones de Tickerbird están desactivadas en Ajustes del Sistema.
+Nuevos titulares
+Abrir Ajustes del Sistema

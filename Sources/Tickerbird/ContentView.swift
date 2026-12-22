@@ -259,7 +259,7 @@ struct ContentView: View {
                     Picker("", selection: $tab) {
                         ForEach(Tab.allCases, id: \.self) { Text(t($0.rawValue)).tag($0) }
                     }
-                    .pickerStyle(.segmented).labelsHidden().frame(width: 220)
+                    .pickerStyle(.segmented).labelsHidden().frame(width: 220).id(store.language)   // macOS behält sonst die alten Segment-Texte
                     Spacer()
                     if tab == .portfolio {
                         Button { ImportActions.chooseFile() } label: {

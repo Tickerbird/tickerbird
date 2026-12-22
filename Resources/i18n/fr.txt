@@ -207,7 +207,7 @@ Autres
 Actualiser
 Impossible de charger les actualités.
 Aucune actualité trouvée.
-Titres de Google News. Un clic ouvre la source d’origine.
+Titres provenant directement des sources et de Google News. Un clic ouvre la source d’origine.
 Taille de la fenêtre
 Réinitialiser
 Faites glisser le coin inférieur gauche pour changer la taille. Tickerbird la conserve.
@@ -220,7 +220,7 @@ Par source
 Rechercher des actualités
 Trier
 Sources d’actualités
-Les titres sur vos valeurs dans le panneau latéral et les détails proviennent de ces sources (via Google News).
+Les titres sur vos valeurs dans le panneau latéral et les détails proviennent de ces sources (directement ou via Google News).
 Plus de pays
 Moins de pays
 Aucune source choisie : titres de toutes les sources.
@@ -237,3 +237,8 @@ Données : Yahoo Finance, en partie différées
 Boutons de ligne
 Choisissez les boutons qui apparaissent lorsque vous survolez une ligne. Clic droit sur une ligne pour toutes les actions.
 Retirer de la barre des menus
+M’avertir des nouveaux titres
+Recherche de nouveaux titres sur vos valeurs toutes les 10 minutes, même lorsque la fenêtre est fermée.
+Les notifications de Tickerbird sont désactivées dans Réglages Système.
+Nouveaux titres
+Ouvrir Réglages Système

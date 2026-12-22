@@ -207,7 +207,7 @@ Other
 Refresh
 News couldn't be loaded.
 No news found.
-Headlines from Google News. Click opens the original source.
+Headlines directly from the sources and from Google News. Click opens the original source.
 Window size
 Reset
 Drag the corner at the bottom left to change the size. Tickerbird keeps it.
@@ -220,7 +220,7 @@ By source
 Search news
 Sort
 News sources
-Headlines for your values in the side panel and in the details come from these sources (via Google News).
+Headlines for your values in the side panel and in the details come from these sources (directly or via Google News).
 More countries
 Fewer countries
 No source selected: headlines from all sources.
@@ -237,3 +237,8 @@ Data: Yahoo Finance, partly delayed
 Row buttons
 Choose which buttons appear when you point at a row. Right-click a row for all actions.
 Remove from menu bar
+Notify me about new headlines
+Looks for new headlines about your values every 10 minutes, even when the window is closed.
+Notifications for Tickerbird are turned off in System Settings.
+New headlines
+Open System Settings

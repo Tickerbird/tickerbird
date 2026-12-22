@@ -207,7 +207,7 @@ Outros
 Atualizar
 Não foi possível carregar as notícias.
 Nenhuma notícia encontrada.
-Manchetes do Google News. O clique abre a fonte original.
+Manchetes diretamente das fontes e do Google News. O clique abre a fonte original.
 Tamanho da janela
 Redefinir
 Arraste o canto inferior esquerdo para mudar o tamanho. O Tickerbird o mantém.
@@ -220,7 +220,7 @@ Por fonte
 Pesquisar notícias
 Ordenar
 Fontes de notícias
-As manchetes dos seus ativos no painel lateral e nos detalhes vêm destas fontes (via Google News).
+As manchetes dos seus ativos no painel lateral e nos detalhes vêm destas fontes (diretamente ou via Google News).
 Mais países
 Menos países
 Nenhuma fonte selecionada: manchetes de todas as fontes.
@@ -237,3 +237,8 @@ Dados: Yahoo Finance, em parte com atraso
 Botões da linha
 Escolha quais botões aparecem ao apontar para uma linha. Clique com o botão direito numa linha para todas as ações.
 Remover da barra de menus
+Avisar sobre novas manchetes
+Procura novas manchetes sobre seus ativos a cada 10 minutos, mesmo com a janela fechada.
+As notificações do Tickerbird estão desativadas nos Ajustes do Sistema.
+Novas manchetes
+Abrir Ajustes do Sistema

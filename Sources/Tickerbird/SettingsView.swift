@@ -11,6 +11,8 @@ struct SettingsView: View {
     @AppStorage("showMetric") private var showMetric = false
     @AppStorage(RowButton.key) private var hiddenRowButtons = RowButton.defaultHidden
     @State private var menuPicker = false
+    @AppStorage(NewsNotify.key) private var newsNotify = true
+    @State private var notifyDenied = false
     @AppStorage("settingsPage") private var page = 0
     @State private var sources = NewsSources.enabled
     @State private var moreCountries = false
@@ -37,7 +39,7 @@ struct SettingsView: View {
                     Text(t("Backup")).tag(2)
                     Text(t("About")).tag(3)
                 }
-                .pickerStyle(.segmented).labelsHidden()
+                .pickerStyle(.segmented).labelsHidden().id(store.language)
 
                 if page == 0 {
                     Section2(title: t("General")) {
@@ -47,7 +49,7 @@ struct SettingsView: View {
                                 Text(t("Light")).tag("light")
                                 Text(t("Dark")).tag("dark")
                             }
-                            .pickerStyle(.segmented).labelsHidden().frame(width: 190)
+                            .pickerStyle(.segmented).labelsHidden().frame(width: 190).id(store.language)
                         }
                         row(t("Language")) {
                             Picker("", selection: $store.language) {
@@ -163,8 +165,22 @@ struct SettingsView: View {
 
                 if page == 0 {
                     Section2(title: t("News sources")) {
-                        Text(t("Headlines for your values in the side panel and in the details come from these sources (via Google News)."))
+                        Text(t("Headlines for your values in the side panel and in the details come from these sources (directly or via Google News)."))
                             .font(.subheadline).foregroundStyle(.secondary)
+                        row(t("Notify me about new headlines")) {
+                            Toggle("", isOn: $newsNotify).toggleStyle(.switch).labelsHidden().controlSize(.small)
+                        }
+                        .task(id: newsNotify) { notifyDenied = newsNotify ? !(await NewsNotify.allowed()) : false }
+                        Text(t("Looks for new headlines about your values every 10 minutes, even when the window is closed."))
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        if notifyDenied {
+                            Text(t("Notifications for Tickerbird are turned off in System Settings."))
+                                .font(.subheadline).foregroundStyle(Color.down)
+                            Button(t("Open System Settings")) {
+                                NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(Bundle.main.bundleIdentifier ?? "")")!)
+                            }
+                            .buttonStyle(.link).font(.subheadline)
+                        }
                         let home = NewsSources.homeCountry
                         let countries = NewsSources.catalog.sorted { ($0.code == home ? 0 : 1) < ($1.code == home ? 0 : 1) }
                         ForEach(countries.prefix(moreCountries ? countries.count : 1), id: \.code) { c in

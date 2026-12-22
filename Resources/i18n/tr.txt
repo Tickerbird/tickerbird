@@ -207,7 +207,7 @@ Diğer
 Yenile
 Haberler yüklenemedi.
 Haber bulunamadı.
-Başlıklar Google News'ten. Tıklayınca orijinal kaynak açılır.
+Başlıklar doğrudan kaynaklardan ve Google News'ten. Tıklayınca orijinal kaynak açılır.
 Pencere boyutu
 Sıfırla
 Boyutu değiştirmek için sol alt köşeyi sürükle. Tickerbird bunu hatırlar.
@@ -220,7 +220,7 @@ Kaynağa göre
 Haber ara
 Sırala
 Haber kaynakları
-Yan paneldeki ve ayrıntılardaki varlıklarına ait başlıklar bu kaynaklardan gelir (Google News üzerinden).
+Yan paneldeki ve ayrıntılardaki varlıklarına ait başlıklar bu kaynaklardan gelir (doğrudan veya Google News üzerinden).
 Daha fazla ülke
 Daha az ülke
 Kaynak seçilmedi: tüm kaynaklardan başlıklar.
@@ -237,3 +237,8 @@ Veri: Yahoo Finance, kısmen gecikmeli
 Satır düğmeleri
 Bir satırın üzerine geldiğinizde hangi düğmelerin görüneceğini seçin. Tüm eylemler için satıra sağ tıklayın.
 Menü çubuğundan kaldır
+Yeni başlıkları bildir
+Pencere kapalıyken bile her 10 dakikada bir varlıklarınla ilgili yeni başlıkları arar.
+Tickerbird bildirimleri Sistem Ayarları'nda kapalı.
+Yeni başlıklar
+Sistem Ayarları'nı aç

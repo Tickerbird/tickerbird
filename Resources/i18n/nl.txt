@@ -207,7 +207,7 @@ Overig
 Vernieuwen
 Nieuws kon niet worden geladen.
 Geen nieuws gevonden.
-Koppen van Google News. Klik opent de oorspronkelijke bron.
+Koppen rechtstreeks van de bronnen en van Google News. Klik opent de oorspronkelijke bron.
 Venstergrootte
 Herstellen
 Sleep de hoek linksonder om de grootte te wijzigen. Tickerbird onthoudt die.
@@ -220,7 +220,7 @@ Per bron
 Nieuws zoeken
 Sorteren
 Nieuwsbronnen
-Koppen over je waarden in het zijpaneel en in de details komen uit deze bronnen (via Google News).
+Koppen over je waarden in het zijpaneel en in de details komen uit deze bronnen (rechtstreeks of via Google News).
 Meer landen
 Minder landen
 Geen bron gekozen: koppen uit alle bronnen.
@@ -237,3 +237,8 @@ Gegevens: Yahoo Finance, deels vertraagd
 Knoppen in rij
 Kies welke knoppen verschijnen als je naar een rij wijst. Klik met de rechtermuisknop op een rij voor alle acties.
 Verwijder uit menubalk
+Meld nieuwe koppen
+Zoekt elke 10 minuten naar nieuwe koppen over je waarden, ook als het venster gesloten is.
+Meldingen voor Tickerbird staan uit in Systeeminstellingen.
+Nieuwe koppen
+Open Systeeminstellingen

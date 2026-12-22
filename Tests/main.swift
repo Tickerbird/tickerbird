@@ -12,5 +12,16 @@ check(parseNumber("abc") == nil, "text")
 check(splitList(400, 600, dx: -1000, keepTotal: false) == 560, "list max")
 check(splitList(400, 600, dx: 1000, keepTotal: false) == 340, "list min")
 check(splitList(400, 400, dx: -1000, keepTotal: true) == 420, "sidebar min 380")
+let ages: [Double] = [30, 1, 200, 5]   // hours, in Google's order
+let dates = ages.map { Date().addingTimeInterval(-$0 * 3600) }
+check(newest(dates, \.self, days: 7, limit: 2) == [dates[1], dates[3]], "sort by time first, then cut")
+check(newest(dates, \.self, days: 7, limit: 9).count == 3, "drop old headlines")
+check(mentions("SAP-Aktie steigt", "SAP") && !mentions("Sapporo grows", "SAP") && !mentions("x", ""), "name as a whole word")
+struct N { var t: String, d: Date }
+var seen: Set<String>?
+let now = Date(), old = now.addingTimeInterval(-3 * 3600)
+check(firstSeen([N(t: "A", d: now)], \.t, \.d, seen: &seen).isEmpty, "first load reports nothing")
+check(firstSeen([N(t: "a", d: now), N(t: "B", d: now), N(t: "C", d: old)], \.t, \.d, seen: &seen).map(\.t) == ["B"], "only new, recent headlines")
+check(firstSeen([N(t: "B", d: now)], \.t, \.d, seen: &seen).isEmpty, "nothing twice")
 print(failed == 0 ? "All checks passed" : "\(failed) check(s) failed")
 if failed > 0 { exit(1) }

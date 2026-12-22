@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import AppKit
 
 // MARK: Börsennachrichten (Google News RSS: gratis, ohne Schlüssel, in der App-Sprache)
@@ -56,6 +57,20 @@ enum NewsSources {
             ("Mint", "livemint.com"), ("Business Standard", "business-standard.com"), ("NDTV Profit", "ndtvprofit.com")]),
     ]
 
+    /// Eigene RSS-Feeds der Quellen: Minuten schneller als der Umweg über Google News
+    static let feeds: [String: [String]] = [
+        "handelsblatt.com": ["https://www.handelsblatt.com/contentexport/feed/finanzen", "https://www.handelsblatt.com/contentexport/feed/unternehmen"],
+        "deraktionaer.de": ["https://www.deraktionaer.de/aktionaer-news.rss"],
+        "wiwo.de": ["https://www.wiwo.de/contentexport/feed/rss/schlagzeilen"],
+        "onvista.de": ["https://www.onvista.de/news/feed/rss.xml"],
+        "bloomberg.com": ["https://feeds.bloomberg.com/markets/news.rss"],
+        "cnbc.com": ["https://www.cnbc.com/id/100003114/device/rss/rss.html"],
+        "wsj.com": ["https://feeds.content.dowjones.io/public/rss/RSSMarketsMain"],
+        "ft.com": ["https://www.ft.com/markets?format=rss"],
+        "theguardian.com": ["https://www.theguardian.com/uk/business/rss"],
+        "cityam.com": ["https://www.cityam.com/feed/"],
+    ]
+
     /// Land der App-Sprache (en → US, de → DE …)
     static var homeCountry: String { L.locale.region?.identifier ?? "US" }
 
@@ -108,9 +123,11 @@ final class NewsStore: ObservableObject {
     @Published private(set) var failed = false
     /// Links, die beim letzten Abruf neu dazukamen (blauer Punkt)
     @Published private(set) var fresh: Set<String> = []
-    private var lastLoad: Date?
-    private var lastLang = ""
-    private var perSymbol: [String: (Date, [NewsItem])] = [:]
+    private var lastKey = ""
+    /// Titel, die schon einmal da waren (für Mitteilungen); nil = noch kein Abruf
+    private var seen: Set<String>?
+    /// Google-Treffer je Wert („“ = Markt); bleiben stehen, wenn ein Abruf scheitert (Google drosselt mit 429)
+    private var cache: [String: (Date, [NewsItem])] = [:]
 
     /// Ort/Sprache für Google News passend zur App-Sprache
     private var region: (hl: String, gl: String, ceid: String) {
@@ -148,20 +165,44 @@ final class NewsStore: ObservableObject {
         var c = URLComponents(string: query == nil ? "https://news.google.com/rss/headlines/section/topic/BUSINESS"
                                                    : "https://news.google.com/rss/search")!
         var q = [URLQueryItem(name: "hl", value: r.hl), URLQueryItem(name: "gl", value: r.gl), URLQueryItem(name: "ceid", value: r.ceid)]
-        if let query { q.insert(URLQueryItem(name: "q", value: query + " when:\(days)d"), at: 0) }
+        if let query { q.insert(URLQueryItem(name: "q", value: "when:\(days)d " + query), at: 0)   // hinter „(site:…)“ ignoriert Google das „when:“
+        }
         c.queryItems = q
         return c.url
     }
 
     private func fetch(query: String?, symbol: String?, days: Int = 7) async -> [NewsItem]? {
         guard let u = url(query: query, days: days) else { return nil }
+        return await rows(u)?.enumerated().map { i, r in
+            NewsItem(title: r.title, source: r.source, link: r.link, date: r.date, symbol: symbol, topic: .classify(r.title), rank: i)
+        }
+    }
+
+    private func rows(_ u: URL) async -> [RSSParser.Row]? {
         var req = URLRequest(url: u, timeoutInterval: 15)
         req.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
                      forHTTPHeaderField: "User-Agent")
         guard let (data, resp) = try? await URLSession.shared.data(for: req),
               (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
-        return RSSParser.parse(data).enumerated().map { i, r in
-            NewsItem(title: r.title, source: r.source, link: r.link, date: r.date, symbol: symbol, topic: .classify(r.title), rank: i)
+        return RSSParser.parse(data)
+    }
+
+    /// Meldungen direkt von den gewählten Quellen; nennt der Titel einen eigenen Wert, wird er zugeordnet
+    private func direct(_ targets: [Item]) async -> [NewsItem] {
+        let names = targets.map { ($0.symbol, NewsStore.searchName($0.name)) }
+        return await withTaskGroup(of: [NewsItem].self) { g in
+            for domain in NewsSources.enabled {
+                let source = NewsSources.catalog.flatMap(\.sources).first { $0.domain == domain }?.name ?? domain
+                for u in (NewsSources.feeds[domain] ?? []).compactMap(URL.init(string:)) {
+                    g.addTask {
+                        (await self.rows(u) ?? []).enumerated().map { i, r in
+                            NewsItem(title: r.title, source: source, link: r.link, date: r.date,
+                                     symbol: names.first { mentions(r.title, $0.1) }?.0, topic: .classify(r.title), rank: i)
+                        }
+                    }
+                }
+            }
+            return await g.reduce(into: []) { $0 += $1 }
         }
     }
 
@@ -184,10 +225,23 @@ final class NewsStore: ObservableObject {
         return all
     }
 
-    /// Nachrichten zu einem Wert: exakter Name, erstes Wort muss im Titel stehen
+    /// Nachrichten zu einem Wert: exakter Name, erstes Wort muss im Titel stehen.
+    /// Google liefert höchstens 100 Treffer nach Relevanz: erst nur den letzten Tag fragen, sonst fehlt das Neueste.
     private func fetchSourced(_ name: String, symbol: String?) async -> [NewsItem]? {
         let first = name.split(whereSeparator: { $0 == " " || $0 == "-" }).first.map(String.init) ?? name
-        return await fetchMatching("\"\(name)\"", [first], symbol: symbol, days: 7)
+        let today = await fetch(query: "\"\(name)\"" + sites, symbol: symbol, days: 1).map { Self.titled($0, [first]) } ?? []
+        if today.count >= 5 { return newest(today, \.date, days: 7, limit: 20) }
+        guard let week = await fetchMatching("\"\(name)\"", [first], symbol: symbol, days: 7) else { return today.isEmpty ? nil : today }
+        let seen = Set(today.map(\.link))
+        return newest(today + week.filter { !seen.contains($0.link) }, \.date, days: 7, limit: 20)
+    }
+
+    /// Google-Treffer aus dem Zwischenspeicher oder neu; scheitert der Abruf, bleiben die alten
+    private func cached(_ ref: String, _ key: String, maxAge: Double, _ load: () async -> [NewsItem]?) async -> [NewsItem]? {
+        let k = ref + "|" + key
+        if let (d, list) = cache[k], d.timeIntervalSinceNow > -maxAge { return list }
+        if let list = await load() { cache[k] = (Date(), list) }
+        return cache[k]?.1
     }
 
     /// Freie Suche (Suchfeld im Nachrichten-Fenster), in den gewählten Quellen; alle Wörter im Titel
@@ -197,30 +251,37 @@ final class NewsStore: ObservableObject {
         return await fetchMatching(q, q.split(separator: " ").map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "\"'")) }.filter { !$0.isEmpty }, symbol: nil, days: 30) ?? []
     }
 
-    /// Eigene Werte (Portfolio zuerst, dann Favoriten), höchstens 12 Abfragen
+    /// Eigene Werte (Portfolio zuerst, dann Favoriten)
     private func watched(_ store: Store) -> [Item] {
         let real = store.items.filter { !["INDEX", "CURRENCY"].contains(store.quotes[$0.symbol]?.type ?? "") }
         let held = real.filter(\.held)
         let favs = real.filter { $0.favorite && !$0.held }
-        return Array((held + favs).prefix(12))
+        return held + favs
     }
 
-    func refresh(_ store: Store, force: Bool = false) async {
-        if !force, let d = lastLoad, d.timeIntervalSinceNow > -900, lastLang == key, !items.isEmpty { return }
+    /// Direkte Feeds bei jedem Aufruf, Google je Wert höchstens alle `maxAge` Sekunden
+    func refresh(_ store: Store, maxAge: Double = 300) async {
         guard !loading else { return }
         loading = true
         defer { loading = false }
-        let targets = watched(store)
-        var all: [NewsItem] = []
+        let key = self.key, targets = watched(store)
+        if lastKey != key { items = []; fresh = []; seen = nil }
+        let sites = self.sites
+        async let feeds = direct(targets)
+        async let market = cached("", key, maxAge: maxAge) {
+            await self.fetch(query: sites.isEmpty ? nil : String(sites.dropFirst()), symbol: nil, days: 1)
+        }
+        var all = await feeds + (await market ?? [])
         await withTaskGroup(of: [NewsItem]?.self) { g in
-            let sites = self.sites
-            g.addTask { await self.fetch(query: sites.isEmpty ? nil : String(sites.dropFirst()), symbol: nil, days: 2).map { Array($0.prefix(40)) } }
-            for it in targets {
-                let name = NewsStore.searchName(it.name)
-                g.addTask { await self.fetchSourced(name, symbol: it.symbol).map { Array($0.prefix(8)) } }
+            for (i, it) in targets.prefix(12).enumerated() {   // höchstens 12 Werte bei Google
+                if i >= 3, let r = await g.next() { all += r ?? [] }   // höchstens 3 zugleich, sonst drosselt Google
+                g.addTask {
+                    await self.cached(it.symbol, key, maxAge: maxAge) { await self.fetchSourced(NewsStore.searchName(it.name), symbol: it.symbol) }
+                }
             }
             for await r in g { all += r ?? [] }
         }
+        guard key == self.key else { loading = false; return await refresh(store, maxAge: maxAge) }   // Sprache/Quellen inzwischen geändert
         failed = all.isEmpty
         guard !all.isEmpty else { return }
         // Doppelte Schlagzeilen (gleicher Link oder Titel) nur einmal, eigener Wert hat Vorrang
@@ -229,11 +290,23 @@ final class NewsStore: ObservableObject {
         where seen.insert(n.link).inserted && seen.insert(n.title.lowercased()).inserted {
             out.append(n)
         }
-        let old = Set(items.map(\.link))
-        if !old.isEmpty, lastLang == key { fresh = Set(out.map(\.link).filter { !old.contains($0) }) } else { fresh = [] }
-        items = out.sorted { $0.date > $1.date }
-        lastLoad = Date()
-        lastLang = key
+        let old = Set(items.map { $0.title.lowercased() })
+        let new = out.filter { !old.contains($0.title.lowercased()) }.map(\.link)
+        fresh = old.isEmpty ? [] : Set(new)
+        items = newest(out.filter { $0.symbol != nil }, \.date, days: 7, limit: 400)
+            + newest(out.filter { $0.symbol == nil }, \.date, days: 2, limit: 80)
+        lastKey = key
+        let unseen = firstSeen(items.filter { $0.symbol != nil }, \.title, \.date, seen: &self.seen)
+        if NewsNotify.on { NewsNotify.post(unseen, store) }
+    }
+
+    /// Alle 10 Minuten nach neuen Meldungen sehen, auch bei geschlossenem Fenster
+    func watch(_ store: Store) async {
+        while true {
+            try? await Task.sleep(for: .seconds(20))   // nach dem Start erst die Kurse laden lassen
+            if NewsNotify.on, !watched(store).isEmpty, await NewsNotify.allowed() { await refresh(store) }
+            try? await Task.sleep(for: .seconds(580))
+        }
     }
 
     /// Google News im Browser öffnen
@@ -244,13 +317,38 @@ final class NewsStore: ObservableObject {
         NSWorkspace.shared.open(web)
     }
 
-    /// Nachrichten zu einem einzelnen Wert (Detailansicht), 15 min Zwischenspeicher
-    func news(for ref: DetailRef, force: Bool = false) async -> [NewsItem] {
-        let key = ref.symbol + "|" + self.key
-        if !force, let (d, list) = perSymbol[key], d.timeIntervalSinceNow > -900 { return list }
-        let list = await fetchSourced(NewsStore.searchName(ref.name), symbol: ref.symbol) ?? []
-        if !list.isEmpty { perSymbol[key] = (Date(), list) }
-        return list
+    /// Nachrichten zu einem einzelnen Wert (Detailansicht)
+    func news(for ref: DetailRef, maxAge: Double = 300) async -> [NewsItem] {
+        await cached(ref.symbol, key, maxAge: maxAge) { await self.fetchSourced(NewsStore.searchName(ref.name), symbol: ref.symbol) } ?? []
+    }
+}
+
+/// Mitteilungen zu neuen Meldungen der eigenen Werte
+@MainActor enum NewsNotify {
+    static let key = "newsNotify"
+    static var on: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+
+    /// Fragt beim ersten Mal nach der Erlaubnis, danach liefert macOS die Antwort
+    static func allowed() async -> Bool {
+        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+    }
+
+    /// Eine Mitteilung je Abruf, egal wie viele Meldungen neu sind
+    static func post(_ list: [NewsItem], _ store: Store) {
+        guard let first = list.first else { return }
+        func name(_ n: NewsItem) -> String { store.items.first { $0.symbol == n.symbol }?.name ?? n.symbol ?? "" }
+        let c = UNMutableNotificationContent()
+        if list.count == 1 {
+            c.title = name(first)
+            c.body = first.title
+            c.subtitle = first.source
+            c.userInfo = ["link": first.link]
+        } else {
+            c.title = t("New headlines") + " (\(list.count))"
+            c.body = list.prefix(3).map { name($0) + ": " + $0.title }.joined(separator: "\n")
+            c.userInfo = ["link": ""]
+        }
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
     }
 }
 
@@ -370,7 +468,7 @@ struct NewsView: View {
                 .font(.caption.weight(.medium)).foregroundStyle(.secondary)
                 .help(t("Updates automatically"))
                 Spacer()
-                Button { Task { await news.refresh(store, force: true) } } label: {
+                Button { Task { await news.refresh(store, maxAge: 30) } } label: {
                     Image(systemName: "arrow.clockwise")
                 }
                 .help(t("Refresh")).disabled(news.loading)
@@ -380,7 +478,7 @@ struct NewsView: View {
             Picker("", selection: $scope) {
                 ForEach(NewsScope.allCases, id: \.self) { Text(t($0.rawValue)).tag($0) }
             }
-            .pickerStyle(.segmented).labelsHidden()
+            .pickerStyle(.segmented).labelsHidden().id(store.language)
             HStack(spacing: 8) {
                 HStack(spacing: 5) {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
@@ -431,7 +529,7 @@ struct NewsView: View {
                         }
                         .padding(.top, 40)
                     }
-                    Text(t("Headlines from Google News. Click opens the original source."))
+                    Text(t("Headlines directly from the sources and from Google News. Click opens the original source."))
                         .font(.caption).foregroundStyle(.tertiary).padding(.top, 16)
                 }
                 .padding(.vertical, 4)
@@ -442,12 +540,10 @@ struct NewsView: View {
         .frame(maxWidth: large ? 980 : .infinity)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task {
-            // Live: sofort laden, dann alle 5 Minuten, solange das Seitenfenster offen ist
-            await news.refresh(store)
+            // Live: sofort laden, dann alle 2 Minuten, solange das Seitenfenster offen ist
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(300))
-                if Task.isCancelled { break }
-                await news.refresh(store, force: true)
+                await news.refresh(store)
+                try? await Task.sleep(for: .seconds(120))
             }
         }
         .task(id: search) {
@@ -561,7 +657,7 @@ struct NewsSection: View {
                 Button(t(more ? "Less" : "More")) { more.toggle() }.font(.callout)
             }
             Button {
-                Task { loading = true; list = await NewsStore.shared.news(for: ref, force: true); loading = false }
+                Task { loading = true; list = await NewsStore.shared.news(for: ref, maxAge: 30); loading = false }
             } label: { Image(systemName: "arrow.clockwise").font(.subheadline) }
             .help(t("Refresh")).disabled(loading)
         }.buttonStyle(HoverButtonStyle()).foregroundStyle(.secondary))) {

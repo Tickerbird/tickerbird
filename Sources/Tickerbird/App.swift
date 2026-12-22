@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import UserNotifications
 
 @main
 struct TickerbirdApp: App {
@@ -203,14 +204,26 @@ struct HoverBackground: ViewModifier {
     }
 }
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        UNUserNotificationCenter.current().delegate = self
+        Task { @MainActor in await NewsStore.shared.watch(Store.shared) }
         // Datei-Drop auf das Menüleisten-Symbol ermöglichen (Symbol erscheint erst kurz nach dem Start)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             StatusDrop.install()
             // Erster Start: Fenster mit der Einführung gleich aufklappen
             if !UserDefaults.standard.bool(forKey: "introDone") { HotKey.toggleMenuBarWindow() }
         }
+    }
+
+    /// Klick auf eine Nachrichten-Mitteilung: Artikel öffnen, bei mehreren das Fenster
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler done: @escaping () -> Void) {
+        if let link = response.notification.request.content.userInfo["link"] as? String {
+            if let u = URL(string: link), ["https", "http"].contains(u.scheme) { NSWorkspace.shared.open(u) }
+            else { DispatchQueue.main.async { HotKey.toggleMenuBarWindow() } }
+        }
+        done()
     }
 
     /// App erneut geöffnet (Launchpad, Finder), während sie läuft: Fenster aufklappen

@@ -207,7 +207,7 @@ Sonstiges
 Aktualisieren
 Nachrichten konnten nicht geladen werden.
 Keine Nachrichten gefunden.
-Schlagzeilen von Google News. Klick öffnet die Originalquelle.
+Schlagzeilen direkt von den Quellen und von Google News. Klick öffnet die Originalquelle.
 Fenstergröße
 Zurücksetzen
 Ecke unten links ziehen, um die Größe zu ändern. Tickerbird merkt sie sich.
@@ -220,7 +220,7 @@ Nach Quelle
 Nachrichten durchsuchen
 Sortieren
 Nachrichtenquellen
-Schlagzeilen zu deinen Werten in der Seitenleiste und in den Details kommen aus diesen Quellen (über Google News).
+Schlagzeilen zu deinen Werten in der Seitenleiste und in den Details kommen aus diesen Quellen (direkt oder über Google News).
 Mehr Länder
 Weniger Länder
 Keine Quelle gewählt: Schlagzeilen aus allen Quellen.
@@ -237,3 +237,8 @@ Daten: Yahoo Finance, teils verzögert
 Knöpfe in der Zeile
 Wähle, welche Knöpfe erscheinen, wenn du mit der Maus auf eine Zeile zeigst. Rechtsklick auf eine Zeile zeigt alle Aktionen.
 Aus der Menüleiste entfernen
+Bei neuen Schlagzeilen benachrichtigen
+Sucht alle 10 Minuten nach neuen Schlagzeilen zu deinen Werten, auch bei geschlossenem Fenster.
+Mitteilungen für Tickerbird sind in den Systemeinstellungen ausgeschaltet.
+Neue Schlagzeilen
+Systemeinstellungen öffnen

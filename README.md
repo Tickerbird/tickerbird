@@ -31,6 +31,7 @@ Tickerbird sits in your Mac's menu bar and shows your markets with one click, wi
 | 💼 **Portfolios** | As many as you like, with profit and loss, average buy price and share of the total. Hide the amounts with one click. |
 | 📥 **Import** | Drag a CSV export from your broker onto the icon. Buys and sells are added up for you. |
 | 📰 **News** | Headlines for your portfolio, your favorites or the whole market. Search, sort and choose your sources by country. |
+| 📰 **News notifications** | A macOS notification when there is a new headline about your stocks, even with the window closed. Checked every 10 minutes, can be turned off in Settings → News sources. |
 | 🔔 **Price alerts** | A macOS notification when a price goes above or below your limit, or moves by a set percentage. |
 | 📊 **Charts and figures** | From one day to the full history, performance from one month to five years, day range, 52-week high and low. |
 | 🌍 **For everyone** | 16 languages, your own display currency, light and dark mode, a large view and backup to a file. |
@@ -77,7 +78,7 @@ Paste this into your coding assistant:
 ## Your data
 
 - Favorites, portfolios and alerts are stored **only on your Mac**. There is no Tickerbird server and no analytics.
-- The app contacts Yahoo Finance (prices, search), Google News (headlines) and the European Central Bank (exchange rates). They see your IP address and which symbols or names are requested, never your share counts or buy prices.
+- The app contacts Yahoo Finance (prices, search), Google News and the news sites selected in Settings (headlines) and the European Central Bank (exchange rates). They see your IP address and which symbols or names are requested, never your share counts or buy prices.
 - Tickerbird never asks for broker logins. The broker button only opens the broker's own website.
 
 ## Update, move, remove

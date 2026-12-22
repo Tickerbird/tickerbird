@@ -207,7 +207,7 @@ Inne
 Odśwież
 Nie udało się wczytać wiadomości.
 Nie znaleziono wiadomości.
-Nagłówki z Google News. Kliknięcie otwiera oryginalne źródło.
+Nagłówki bezpośrednio ze źródeł i z Google News. Kliknięcie otwiera oryginalne źródło.
 Rozmiar okna
 Resetuj
 Przeciągnij lewy dolny róg, aby zmienić rozmiar. Tickerbird go zapamięta.
@@ -220,7 +220,7 @@ Według źródła
 Szukaj wiadomości
 Sortuj
 Źródła wiadomości
-Nagłówki o Twoich walorach w panelu bocznym i w szczegółach pochodzą z tych źródeł (przez Google News).
+Nagłówki o Twoich walorach w panelu bocznym i w szczegółach pochodzą z tych źródeł (bezpośrednio lub przez Google News).
 Więcej krajów
 Mniej krajów
 Nie wybrano źródła: nagłówki ze wszystkich źródeł.
@@ -237,3 +237,8 @@ Dane: Yahoo Finance, częściowo opóźnione
 Przyciski wiersza
 Wybierz, które przyciski pojawiają się po wskazaniu wiersza. Kliknij wiersz prawym przyciskiem, aby zobaczyć wszystkie akcje.
 Usuń z paska menu
+Powiadamiaj o nowych nagłówkach
+Co 10 minut szuka nowych nagłówków o Twoich walorach, także gdy okno jest zamknięte.
+Powiadomienia Tickerbird są wyłączone w Ustawieniach systemowych.
+Nowe nagłówki
+Otwórz Ustawienia systemowe

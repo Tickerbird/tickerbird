@@ -56,7 +56,7 @@ struct DetailView: View {
                     Picker("", selection: $range) {
                         ForEach(ChartRange.allCases) { Text($0.label).tag($0) }
                     }
-                    .pickerStyle(.segmented).labelsHidden()
+                    .pickerStyle(.segmented).labelsHidden().id(store.language)
                     chart
                     if isTradable {
                         positionSection.id("position")
@@ -415,7 +415,7 @@ struct DetailView: View {
                 Text(t("Shares")).tag(false)
                 Text(t("Amount")).tag(true)
             }
-            .pickerStyle(.segmented).labelsHidden().frame(width: 200)
+            .pickerStyle(.segmented).labelsHidden().id(store.language).frame(width: 200)
 
             if byAmount {
                 HStack(alignment: .bottom) {

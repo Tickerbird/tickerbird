@@ -207,7 +207,7 @@ Altro
 Aggiorna
 Impossibile caricare le notizie.
 Nessuna notizia trovata.
-Titoli da Google News. Il clic apre la fonte originale.
+Titoli direttamente dalle fonti e da Google News. Il clic apre la fonte originale.
 Dimensione finestra
 Ripristina
 Trascina l’angolo in basso a sinistra per cambiare la dimensione. Tickerbird la ricorda.
@@ -220,7 +220,7 @@ Per fonte
 Cerca notizie
 Ordina
 Fonti di notizie
-I titoli sui tuoi valori nel pannello laterale e nei dettagli provengono da queste fonti (tramite Google News).
+I titoli sui tuoi valori nel pannello laterale e nei dettagli provengono da queste fonti (direttamente o tramite Google News).
 Più paesi
 Meno paesi
 Nessuna fonte selezionata: titoli da tutte le fonti.
@@ -237,3 +237,8 @@ Dati: Yahoo Finance, in parte ritardati
 Pulsanti della riga
 Scegli quali pulsanti appaiono quando passi il puntatore su una riga. Fai clic destro su una riga per tutte le azioni.
 Rimuovi dalla barra dei menu
+Avvisami dei nuovi titoli
+Cerca nuovi titoli sui tuoi valori ogni 10 minuti, anche a finestra chiusa.
+Le notifiche di Tickerbird sono disattivate in Impostazioni di Sistema.
+Nuovi titoli
+Apri Impostazioni di Sistema
